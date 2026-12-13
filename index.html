@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>羽伶控股</title>
+  <title>Yumini-Corp. 羽伶迷你控股 v2.0</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
   <style>
@@ -13,9 +13,8 @@
       color: #4a353b;
       min-height: 100vh;
     }
-    .serif-title { font-family: 'Playfair Display', 'Noto Sans TC', serif; }
     .glass-card {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(244, 182, 194, 0.45);
       box-shadow: 0 10px 30px -10px rgba(219, 112, 147, 0.15);
@@ -35,19 +34,20 @@
 </head>
 <body class="pb-24">
 
-  <!-- 頂部浪漫標題列 -->
-  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-pink-100 px-4 py-3">
+  <!-- 頂部導航列 -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-pink-100 px-4 py-3">
     <div class="max-w-2xl mx-auto flex items-center justify-between">
       <div>
         <div class="flex items-center gap-1.5">
-          <span class="text-xl">💍</span>
+          <span class="text-xl">✨</span>
           <h1 class="font-bold text-base sm:text-lg text-rose-800 tracking-wide">羽伶迷你控股</h1>
+          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v2.0</span>
         </div>
-        <p class="text-[11px] text-rose-400">Yu-Ling Corporate</p>
+        <p class="text-[11px] text-rose-400">Yumini-Corp. 一人財富自由控股</p>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="syncFromCloud()" id="syncBtn" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-full border border-rose-200 font-medium">
-          🔄 同步雲端
+          🔄 拉取雲端
         </button>
         <button onclick="toggleModal('settingsModal')" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-700 px-2.5 py-1.5 rounded-full border border-amber-200">
           ⚙️
@@ -56,7 +56,7 @@
     </div>
   </header>
 
-  <!-- 蜜月基金總進度橫幅 -->
+  <!-- 頂部總儲備進度條 -->
   <section class="max-w-2xl mx-auto px-4 pt-4">
     <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
       <div class="flex justify-between items-end mb-2">
@@ -71,16 +71,16 @@
         </div>
       </div>
       <div class="w-full bg-pink-100 rounded-full h-2.5 overflow-hidden">
-        <div id="honeymoonProgressBar" class="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-400 h-2.5 rounded-full transition-all duration-500" style="width: 12%"></div>
+        <div id="honeymoonProgressBar" class="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-400 h-2.5 rounded-full transition-all duration-500" style="width: 5%"></div>
       </div>
       <div class="flex justify-between text-[11px] text-rose-400 mt-1.5">
-        <span>累計投資投入：<strong id="heroInvestedCost" class="text-rose-700">$0</strong></span>
+        <span>累計投資投入(含手續費)：<strong id="heroInvestedCost" class="text-rose-700">$0</strong></span>
         <span>公司現金水庫：<strong id="heroCashReserve" class="text-rose-700">$0</strong></span>
       </div>
     </div>
   </section>
 
-  <!-- 三大企業報表切換導覽 -->
+  <!-- 三大報表切換 Tabs -->
   <nav class="max-w-2xl mx-auto px-4 mt-4">
     <div class="grid grid-cols-3 gap-2 bg-white/70 p-1.5 rounded-2xl border border-pink-100">
       <button onclick="switchTab('income')" id="tab-income" class="tab-active py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition">
@@ -95,18 +95,17 @@
     </div>
   </nav>
 
-  <!-- 主內容區 -->
   <main class="max-w-2xl mx-auto px-4 mt-4 space-y-4">
 
-    <!-- ==================== 1. 損益表 (Income Statement) ==================== -->
+    <!-- ==================== 1. 損益表 ==================== -->
     <div id="view-income" class="space-y-4">
+      <!-- 月薪水庫分配 -->
       <div class="glass-card rounded-2xl p-5">
         <div class="flex items-center justify-between mb-3">
           <h2 class="font-bold text-rose-900 text-base">💌 本月薪資入帳與水庫自動分配</h2>
           <span class="text-xs text-rose-400" id="currentMonthLabel">2026-11</span>
         </div>
 
-        <!-- 入帳金額與比例調整 -->
         <div class="space-y-3">
           <div>
             <label class="block text-xs font-medium text-rose-700 mb-1">本月公司入帳總薪資 (NT$)</label>
@@ -139,7 +138,6 @@
           <p id="pctWarning" class="text-xs text-red-500 hidden">⚠️ 四項比例加總目前不是 100%，請檢查一下喔！</p>
         </div>
 
-        <!-- 即時試算與員工無息分期自動內扣面板 -->
         <div class="mt-4 bg-rose-50/80 rounded-xl p-3.5 border border-pink-200 space-y-2 text-xs">
           <div class="flex justify-between">
             <span class="text-rose-600">一、員工「羽伶」應得月薪 (<span id="lblEmpPct">20</span>%)</span>
@@ -174,21 +172,34 @@
         </button>
       </div>
 
-      <!-- 歷史損益分配紀錄 -->
+      <!-- 公司額外收入（股息／業外進帳） -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h3 class="font-bold text-rose-900 text-sm">💰 公司額外收入（股票配息／業外進帳）</h3>
+            <p class="text-[11px] text-rose-400">配息或獎金可直接注入投資水庫滾雪球，或存入保留盈餘</p>
+          </div>
+          <button onclick="openExtraIncomeModal()" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl font-bold">
+            ＋ 登記額外收入
+          </button>
+        </div>
+        <div id="extraIncomeList" class="space-y-2 text-xs mt-2"></div>
+      </div>
+
+      <!-- 歷月損益明細 -->
       <div class="glass-card rounded-2xl p-4">
         <h3 class="font-bold text-rose-900 text-sm mb-2">📜 歷月損益與員工實領匯款明細</h3>
         <div id="incomeHistoryList" class="space-y-2 text-xs"></div>
       </div>
     </div>
 
-    <!-- ==================== 2. 資產負債表 (Balance Sheet) ==================== -->
+    <!-- ==================== 2. 資產負債表 ==================== -->
     <div id="view-balance" class="space-y-4 hidden">
-      <!-- 水庫餘額總覽卡片 -->
       <div class="grid grid-cols-2 gap-3">
         <div class="glass-card rounded-2xl p-4">
           <div class="text-xs text-rose-400">💰 投資水庫「剩餘現金餘額」</div>
           <div class="text-xl font-bold text-rose-900 mt-1" id="bsInvestCashBalance">$0</div>
-          <div class="text-[11px] text-gray-400 mt-1">累計撥入投資池 − 累計買股花費</div>
+          <div class="text-[11px] text-gray-400 mt-1">投資池撥入＋股息 − 買股總成本</div>
         </div>
         <div class="glass-card rounded-2xl p-4">
           <div class="text-xs text-rose-400">🏦 公司保留盈餘「可用水庫」</div>
@@ -197,21 +208,35 @@
         </div>
       </div>
 
-      <!-- 股票與基金持倉列項（只看股數與投入成本） -->
+      <!-- 股票／ETF 庫存（合併同代號＋點擊展開最近5筆） -->
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 class="font-bold text-rose-900 text-base">📈 股票／基金財富庫存（只看股數）</h2>
-            <p class="text-[11px] text-rose-400">每一股都是未來環球蜜月的基石</p>
+            <h2 class="font-bold text-rose-900 text-base">📈 股票／ETF 財富庫存</h2>
+            <p class="text-[11px] text-rose-400">同標的自動合併累計，點擊卡片可展開最近 5 筆明細</p>
           </div>
-          <button onclick="toggleModal('addAssetModal')" class="btn-love text-xs px-3 py-1.5 rounded-xl font-bold">
-            ＋ 新增買入
+          <button onclick="openAssetModal('股票/ETF')" class="btn-love text-xs px-3 py-1.5 rounded-xl font-bold">
+            ＋ 買入股票
           </button>
         </div>
-        <div id="assetListContainer" class="space-y-2.5"></div>
+        <div id="stockListContainer" class="space-y-2.5"></div>
       </div>
 
-      <!-- 每年真實報酬率追蹤欄 -->
+      <!-- 定期定額基金庫存（獨立分區＋合併同代號＋點擊展開最近5筆） -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-bold text-rose-900 text-base">🌱 定期定額基金庫存</h2>
+            <p class="text-[11px] text-rose-400">累積型基金獨立追蹤，點擊卡片可查看最近 5 筆申購</p>
+          </div>
+          <button onclick="openAssetModal('定期定額基金')" class="text-xs bg-pink-100 hover:bg-pink-200 text-rose-800 px-3 py-1.5 rounded-xl font-bold">
+            ＋ 申購基金
+          </button>
+        </div>
+        <div id="fundListContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 年度資產報酬率檢視表 -->
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-2">
           <div>
@@ -225,14 +250,14 @@
         <div id="annualReturnList" class="space-y-2 text-xs mt-2"></div>
       </div>
 
-      <!-- 內部負債：員工尚未還清的無息分期 -->
+      <!-- 內部應收帳款（無息分期未扣餘額） -->
       <div class="glass-card rounded-2xl p-4 border-amber-200">
         <h3 class="font-bold text-amber-900 text-sm mb-2">🧾 內部應收帳款（員工無息分期未扣餘額）</h3>
         <div id="bsLiabilityList" class="space-y-2 text-xs"></div>
       </div>
     </div>
 
-    <!-- ==================== 3. 現金流量表 (Cash Flow) ==================== -->
+    <!-- ==================== 3. 現金流量表 ==================== -->
     <div id="view-cashflow" class="space-y-4 hidden">
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-3">
@@ -240,55 +265,185 @@
             <h2 class="font-bold text-rose-900 text-base">🌊 水庫現金流出 ＆ 員工無息分期申請</h2>
             <p class="text-[11px] text-rose-400">公司先刷卡賺回饋，員工未來每月薪水自動無息內扣</p>
           </div>
-          <button onclick="toggleModal('addCashFlowModal')" class="btn-love text-xs px-3 py-1.5 rounded-xl font-bold">
+          <button onclick="openCashFlowModal()" class="btn-love text-xs px-3 py-1.5 rounded-xl font-bold">
             ＋ 登記支出/分期
           </button>
         </div>
         <div id="cashFlowList" class="space-y-2.5 text-xs"></div>
       </div>
     </div>
-
   </main>
 
-  <!-- ==================== 彈出視窗：新增買股紀錄 ==================== -->
+  <!-- ==================== Modals 彈跳視窗 ==================== -->
+
+  <!-- 1. 新增/編輯 股票或基金 Modal -->
   <div id="addAssetModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl border border-pink-100">
-      <h3 class="font-bold text-rose-900 text-base">📈 登記購入股票／基金</h3>
-      <div>
-        <label class="block text-xs text-gray-500 mb-1">標的代號（相同代號會自動累加股數與成本）</label>
-        <input type="text" id="asSymbol" placeholder="例如：0050、00878、006208、安聯" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-rose-900 text-base" id="assetModalTitle">📈 登記購入股票／基金</h3>
+        <span class="text-[11px] bg-pink-50 text-pink-600 px-2 py-0.5 rounded-full">永豐大戶手續費試算</span>
       </div>
-      <div>
-        <label class="block text-xs text-gray-500 mb-1">標的名稱</label>
-        <input type="text" id="asName" placeholder="例如：元大台灣50" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+      <input type="hidden" id="editAssetTxId" value="" />
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">資產類別</label>
+          <select id="asCategory" onchange="recalcAssetFee()" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm bg-white">
+            <option value="股票/ETF">📈 股票 / ETF</option>
+            <option value="定期定額基金">🌱 定期定額基金</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">交易日期</label>
+          <input type="date" id="asDate" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        </div>
       </div>
       <div class="grid grid-cols-2 gap-2">
         <div>
-          <label class="block text-xs text-gray-500 mb-1">本次購入股數/單位數</label>
-          <input type="number" id="asShares" placeholder="300" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+          <label class="block text-xs text-gray-500 mb-1">標的代號（雙向自動搜尋）</label>
+          <input type="text" id="asSymbol" list="symbolDatalist" oninput="onSymbolInput()" placeholder="如 0050、006208" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm uppercase" />
+          <datalist id="symbolDatalist"></datalist>
         </div>
         <div>
-          <label class="block text-xs text-gray-500 mb-1">本次花費台幣 (NT$)</label>
-          <input type="number" id="asCost" placeholder="30000" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+          <label class="block text-xs text-gray-500 mb-1">標的名稱（亦可直接搜尋）</label>
+          <input type="text" id="asName" list="nameDatalist" oninput="onNameInput()" placeholder="如 元大台灣50" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+          <datalist id="nameDatalist"></datalist>
         </div>
       </div>
-      <div class="flex gap-2 pt-2">
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">股數 / 單位數</label>
+          <input type="number" step="any" id="asShares" placeholder="300" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">成交金額 (NT$)</label>
+          <input type="number" id="asCost" oninput="recalcAssetFee()" placeholder="30000" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">手續費 (大戶2折)</label>
+          <input type="number" id="asFee" oninput="updateAssetTotalPreview()" placeholder="8" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm bg-amber-50/40" />
+        </div>
+      </div>
+      <div class="bg-rose-50 px-3 py-2 rounded-xl flex justify-between items-center text-xs">
+        <span class="text-rose-600">本次實際總支出（成交金額＋手續費）：</span>
+        <span class="font-extrabold text-rose-900 text-sm" id="asTotalCostPreview">$0</span>
+      </div>
+      <div class="flex gap-2 pt-1">
         <button onclick="toggleModal('addAssetModal')" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">取消</button>
         <button onclick="submitAsset()" class="flex-1 py-2.5 rounded-xl btn-love text-xs font-bold">確認寫入庫存</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 彈出視窗：新增保留盈餘支出 / 員工無息分期 ==================== -->
+  <!-- 2. 新增/編輯 公司額外收入 Modal -->
+  <div id="extraIncomeModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl border border-pink-100">
+      <h3 class="font-bold text-rose-900 text-base" id="extraIncomeModalTitle">💰 登記公司額外收入</h3>
+      <input type="hidden" id="editExtraId" value="" />
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">入帳日期</label>
+          <input type="date" id="exDate" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">收入來源</label>
+          <select id="exType" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm bg-white">
+            <option value="股票/ETF配息">📈 股票 / ETF 配息</option>
+            <option value="獎金/業外收入">🎁 獎金 / 業外收入</option>
+            <option value="利息/回饋金">✨ 活存利息 / 信用卡回饋</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs text-gray-500 mb-1">項目說明</label>
+        <input type="text" id="exTitle" placeholder="例如：0050 半年配息 / 年終獎金" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">入帳金額 (NT$)</label>
+          <input type="number" id="exAmount" placeholder="3500" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">直接注入哪個水庫？</label>
+          <select id="exTargetPool" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm bg-white">
+            <option value="投資雪球水庫">📈 投資雪球水庫（股息再投入）</option>
+            <option value="公司保留盈餘">🏦 公司保留盈餘（自由現金）</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="toggleModal('extraIncomeModal')" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">取消</button>
+        <button onclick="submitExtraIncome()" class="flex-1 py-2.5 rounded-xl btn-love text-xs font-bold">確認入帳</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 新增/編輯 損益紀錄 Modal -->
+  <div id="editIncomeModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl border border-pink-100">
+      <h3 class="font-bold text-rose-900 text-base">✏️ 修改歷史損益分配紀錄</h3>
+      <input type="hidden" id="editIncId" value="" />
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">日期</label>
+          <input type="date" id="edIncDate" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">入帳總薪資 (NT$)</label>
+          <input type="number" id="edIncGross" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <div>
+          <label class="block text-[11px] text-gray-500 mb-1">員工%</label>
+          <input type="number" id="edIncEmp" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-gray-500 mb-1">營運%</label>
+          <input type="number" id="edIncOp" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-gray-500 mb-1">投資%</label>
+          <input type="number" id="edIncInv" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-gray-500 mb-1">保留%</label>
+          <input type="number" id="edIncRes" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">本期分期內扣 (NT$)</label>
+          <input type="number" id="edIncDeduct" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">備註</label>
+          <input type="text" id="edIncNote" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        </div>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="toggleModal('editIncomeModal')" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">取消</button>
+        <button onclick="saveEditedIncome()" class="flex-1 py-2.5 rounded-xl btn-love text-xs font-bold">儲存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 新增/編輯 現金流與智慧分期 Modal -->
   <div id="addCashFlowModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl border border-pink-100">
-      <h3 class="font-bold text-rose-900 text-base">🌊 登記水庫動用 / 員工無息分期</h3>
-      <div>
-        <label class="block text-xs text-gray-500 mb-1">交易類型</label>
-        <select id="cfType" onchange="toggleInstallmentField()" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm bg-white">
-          <option value="員工無息分期">💝 員工無息分期預支（公司先全額付，員工按月少領薪水）</option>
-          <option value="保留盈餘直出">🏠 公司保留盈餘直接支出（如買充電頭、冬被、旅遊）</option>
-        </select>
+      <h3 class="font-bold text-rose-900 text-base" id="cfModalTitle">🌊 登記水庫動用 / 員工無息分期</h3>
+      <input type="hidden" id="editCfId" value="" />
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">交易日期</label>
+          <input type="date" id="cfDate" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">交易類型</label>
+          <select id="cfType" onchange="toggleInstallmentField()" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm bg-white">
+            <option value="員工無息分期">💝 員工無息分期預支</option>
+            <option value="保留盈餘直出">🏠 公司保留盈餘直出</option>
+          </select>
+        </div>
       </div>
       <div>
         <label class="block text-xs text-gray-500 mb-1">項目說明</label>
@@ -297,21 +452,34 @@
       <div class="grid grid-cols-2 gap-2">
         <div>
           <label class="block text-xs text-gray-500 mb-1">總金額 (NT$)</label>
-          <input type="number" id="cfAmount" placeholder="6000" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+          <input type="number" id="cfAmount" oninput="previewInstallmentEdit()" placeholder="800" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
         </div>
         <div id="cfMonthsBox">
-          <label class="block text-xs text-gray-500 mb-1">員工分幾期還款 (月)</label>
-          <input type="number" id="cfMonths" value="3" min="1" max="12" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+          <label class="block text-xs text-gray-500 mb-1">分期總月數 (月)</label>
+          <input type="number" id="cfMonths" oninput="previewInstallmentEdit()" value="3" min="1" max="24" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
         </div>
+      </div>
+      <div id="cfPaidEditBox" class="hidden bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-2 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] text-amber-800 mb-1">目前已扣期數</label>
+            <input type="number" id="cfPaidMonths" oninput="previewInstallmentEdit()" min="0" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-amber-800 mb-1">已實際扣款累計 (NT$)</label>
+            <input type="number" id="cfPaidAmount" oninput="previewInstallmentEdit()" min="0" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-sm" />
+          </div>
+        </div>
+        <div id="cfSchedulePreview" class="text-[11px] text-amber-900 font-medium leading-relaxed"></div>
       </div>
       <div class="flex gap-2 pt-2">
         <button onclick="toggleModal('addCashFlowModal')" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">取消</button>
-        <button onclick="submitCashFlow()" class="flex-1 py-2.5 rounded-xl btn-love text-xs font-bold">確認登記</button>
+        <button onclick="submitCashFlow()" class="flex-1 py-2.5 rounded-xl btn-love text-xs font-bold">確認儲存</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 彈出視窗：記錄年度報酬率 ==================== -->
+  <!-- 5. 年度報酬率 Modal -->
   <div id="addReturnModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl border border-pink-100">
       <h3 class="font-bold text-rose-900 text-base">✨ 計算年度真實報酬率</h3>
@@ -341,43 +509,171 @@
     </div>
   </div>
 
-  <!-- ==================== 彈出視窗：Google Sheet 雲端連線設定 ==================== -->
+  <!-- 6. ⚙️ 系統設定與雲端同步 Modal -->
   <div id="settingsModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl border border-pink-100">
-      <h3 class="font-bold text-rose-900 text-base">☁️ Google Sheet 雲端同步設定</h3>
-      <p class="text-xs text-gray-500">貼上妳的 Google Apps Script 網頁應用程式網址，手機與電腦就能雙向同步，也能直接改試算表！</p>
+      <h3 class="font-bold text-rose-900 text-base">⚙️ 系統設定與雲端雙向同步</h3>
+      <p class="text-xs text-gray-500">貼上 Google Apps Script 網頁應用程式網址（以 <code class="bg-gray-100 px-1 rounded">/exec</code> 結尾）：</p>
       <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-xs" />
-      <div class="flex gap-2 pt-2">
-        <button onclick="toggleModal('settingsModal')" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">關閉</button>
-        <button onclick="saveGasUrl()" class="flex-1 py-2.5 rounded-xl btn-love text-xs font-bold">儲存並立刻同步</button>
+
+      <div class="space-y-2 pt-1">
+        <button onclick="saveAndPushToCloud()" id="pushCloudBtn" class="w-full py-2.5 rounded-xl btn-love text-xs font-bold shadow-sm">
+          ☁️ 儲存設定並立即推送寫入雲端
+        </button>
+        <button onclick="syncFromCloud()" class="w-full py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
+          📥 從 Google Sheet 拉取最新資料覆蓋本機
+        </button>
+      </div>
+
+      <div class="pt-3 border-t border-pink-100">
+        <p class="text-[11px] text-gray-400 mb-2">正式開始記帳前，可一鍵清空所有測試紀錄（會同步清空雲端試算表內容）：</p>
+        <button onclick="clearAllTestData()" class="w-full py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold">
+          🗑️ 清空所有測試資料（重置歸零）
+        </button>
+      </div>
+
+      <div class="pt-1">
+        <button onclick="toggleModal('settingsModal')" class="w-full py-2 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">關閉視窗</button>
       </div>
     </div>
   </div>
 
   <script>
-    // 預設初始資料（含妳目前的 0050/安聯架構與昨晚的充電頭紀錄範例）
+    // 常見台股 ETF / 股票 / 基金雙向搜尋字典
+    const SECURITY_DICT = [
+      { symbol: '0050', name: '元大台灣50', cat: '股票/ETF' },
+      { symbol: '006208', name: '富邦台50', cat: '股票/ETF' },
+      { symbol: '0056', name: '元大高股息', cat: '股票/ETF' },
+      { symbol: '00878', name: '國泰永續高股息', cat: '股票/ETF' },
+      { symbol: '00919', name: '群益台灣精選高息', cat: '股票/ETF' },
+      { symbol: '00929', name: '復華台灣科技優息', cat: '股票/ETF' },
+      { symbol: '00713', name: '元大台灣高息低波', cat: '股票/ETF' },
+      { symbol: '00692', name: '富邦公司治理', cat: '股票/ETF' },
+      { symbol: '00850', name: '元大臺灣ESG永續', cat: '股票/ETF' },
+      { symbol: '00757', name: '統一FANG+', cat: '股票/ETF' },
+      { symbol: '00662', name: '富邦NASDAQ', cat: '股票/ETF' },
+      { symbol: '00646', name: '元大S&P500', cat: '股票/ETF' },
+      { symbol: '00924', name: '復華S&P500成長', cat: '股票/ETF' },
+      { symbol: '00679B', name: '元大美債20年', cat: '股票/ETF' },
+      { symbol: '00687B', name: '國泰20年美債', cat: '股票/ETF' },
+      { symbol: '2330', name: '台積電', cat: '股票/ETF' },
+      { symbol: '2890', name: '永豐金', cat: '股票/ETF' },
+      { symbol: '2884', name: '玉山金', cat: '股票/ETF' },
+      { symbol: '2886', name: '兆豐金', cat: '股票/ETF' },
+      { symbol: 'ALLIANZ-TW', name: '安聯台灣科技基金(累積)', cat: '定期定額基金' },
+      { symbol: 'ALLIANZ-BIG', name: '安聯台灣大壩基金(累積)', cat: '定期定額基金' },
+      { symbol: 'ALLIANZ-AI', name: '安聯AI人工智慧基金', cat: '定期定額基金' },
+      { symbol: 'NOMURA-HI', name: '野村優質基金(累積)', cat: '定期定額基金' },
+      { symbol: 'UNIFIED-BF', name: '統一黑馬基金', cat: '定期定額基金' },
+      { symbol: 'UNIFIED-RUN', name: '統一奔騰基金', cat: '定期定額基金' }
+    ];
+
     const DEFAULT_STATE = {
-      incomeLogs: [
-        { 日期: '2026-11-05', 月份: '2026-11', 入帳總薪資: 100000, '員工比例%': 20, '營運比例%': 35, '投資比例%': 35, '保留盈餘%': 10, 本期分期內扣: 0, 員工實領匯款額: 20000, 備註: '高通首月入帳開張大吉 💖' }
-      ],
-      assets: [
-        { 代號: '0050', 名稱: '元大台灣50', 累計購入股數: 300, 總投入成本: 30000, 最後更新日: '2026-11-27' },
-        { 代號: '安聯', 名稱: '安聯收益成長累積基金', 累計購入股數: 150, 總投入成本: 5000, 最後更新日: '2026-11-27' }
-      ],
-      cashFlows: [
-        { 編號: 'CF-01', 日期: '2026-11-27', 類型: '保留盈餘直出', 項目說明: 'PHILIPS 70W 充電頭（租屋處剛需）', 總金額: 1157, 分期總月數: 1, 已扣期數: 1, 狀態: '已結清' }
-      ],
-      annualReturns: [
-        { 年度: '2026 (預估目標)', 年初總資產: 0, 年度淨投入本金: 70000, 年底總資產: 75600, '年度真實報酬率%': '8.0%' }
-      ]
+      incomeLogs: [],
+      extraIncomes: [],
+      assetTx: [],
+      cashFlows: [],
+      annualReturns: []
     };
 
-    let appState = JSON.parse(localStorage.getItem('honeymoon_holdings_v1')) || DEFAULT_STATE;
+    let appState = JSON.parse(localStorage.getItem('yumini_corp_v2')) || DEFAULT_STATE;
     let gasUrl = localStorage.getItem('honeymoon_gas_url') || '';
+    let expandedAssetKeys = {}; // 紀錄哪些標的展開了最近5筆明細
+
+    // 初始化 Datalist 與日期
+    function initUI() {
+      const symList = document.getElementById('symbolDatalist');
+      const nameList = document.getElementById('nameDatalist');
+      symList.innerHTML = SECURITY_DICT.map(s => `<option value="${s.symbol}">${s.name}</option>`).join('');
+      nameList.innerHTML = SECURITY_DICT.map(s => `<option value="${s.name}">${s.symbol}</option>`).join('');
+      document.getElementById('currentMonthLabel').textContent = new Date().toISOString().slice(0, 7);
+    }
+
+    function normalizeSymbol(raw) {
+      let s = String(raw || '').trim().toUpperCase();
+      if (/^\d{2,3}$/.test(s)) {
+        while (s.length < 4) s = '0' + s;
+      }
+      return s;
+    }
 
     function saveLocal() {
-      localStorage.setItem('honeymoon_holdings_v1', JSON.stringify(appState));
+      localStorage.setItem('yumini_corp_v2', JSON.stringify(appState));
       renderAll();
+    }
+
+    // 雲端推送（整包狀態安全覆蓋寫入，避開 CORS preflight）
+    async function pushAllToCloud(showAlert = false) {
+      if (!gasUrl) return false;
+      try {
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'syncAll', data: appState })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          appState = json.data;
+          localStorage.setItem('yumini_corp_v2', JSON.stringify(appState));
+          renderAll();
+          if (showAlert) alert('✅ 已成功儲存並完整寫入 Google Sheet 雲端！');
+          return true;
+        }
+      } catch (err) {
+        console.warn('雲端寫入異常:', err);
+        if (showAlert) alert('⚠️ 雲端寫入失敗，請確認 GAS 部署權限設為「所有人」，且網址以 /exec 結尾。');
+      }
+      return false;
+    }
+
+    async function saveAndPushToCloud() {
+      const inputUrl = document.getElementById('gasUrlInput').value.trim();
+      if (!inputUrl) return alert('請先貼上 Google Apps Script 部署網址喔！');
+      gasUrl = inputUrl;
+      localStorage.setItem('honeymoon_gas_url', gasUrl);
+      const btn = document.getElementById('pushCloudBtn');
+      btn.textContent = '⏳ 正在寫入雲端...';
+      await pushAllToCloud(true);
+      btn.textContent = '☁️ 儲存設定並立即推送寫入雲端';
+    }
+
+    async function syncFromCloud() {
+      if (!gasUrl) {
+        alert('尚未設定 Google Sheet 網址喔！請先點右上角 ⚙️ 貼上部署網址。');
+        return;
+      }
+      const btn = document.getElementById('syncBtn');
+      btn.textContent = '⏳ 同步中...';
+      try {
+        const res = await fetch(gasUrl);
+        const json = await res.json();
+        if (json.status === 'success') {
+          appState = { ...DEFAULT_STATE, ...json.data };
+          saveLocal();
+          btn.textContent = '✅ 已同步';
+          setTimeout(() => btn.textContent = '🔄 拉取雲端', 1500);
+        }
+      } catch (e) {
+        alert('拉取失敗，請檢查網路或網址權限設定。');
+        btn.textContent = '🔄 拉取雲端';
+      }
+    }
+
+    async function clearAllTestData() {
+      if (!confirm('⚠️ 確定要清空所有測試資料嗎？\n（本地與已連線的 Google Sheet 紀錄都會一起清空歸零喔！）')) return;
+      appState = { incomeLogs: [], extraIncomes: [], assetTx: [], cashFlows: [], annualReturns: [] };
+      saveLocal();
+      if (gasUrl) {
+        try {
+          await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'clearAll' })
+          });
+        } catch (e) {}
+      }
+      toggleModal('settingsModal');
+      alert('✨ 所有測試資料已清空歸零，歡迎正式開帳！');
     }
 
     function switchTab(tabName) {
@@ -402,22 +698,41 @@
       }
     }
 
-    function toggleInstallmentField() {
-      const type = document.getElementById('cfType').value;
-      document.getElementById('cfMonthsBox').classList.toggle('hidden', type !== '員工無息分期');
+    // ==================== 智慧分期核心計算（支援多退少補動態調平） ====================
+    function getInstallmentNextDue(item) {
+      if (item.類型 !== '員工無息分期' || item.狀態 !== '扣款中') return 0;
+      const total = Number(item.總金額) || 0;
+      const totalM = Math.max(1, Number(item.分期總月數) || 1);
+      const paidM = Number(item.已扣期數) || 0;
+      const paidAmt = item.已實扣累計金額 !== undefined
+        ? Number(item.已實扣累計金額)
+        : Math.round((total / totalM) * paidM);
+
+      const remainingTotal = total - paidAmt;
+      const remainingMonths = totalM - paidM;
+      if (remainingTotal <= 0 || remainingMonths <= 0) return 0;
+      if (remainingMonths === 1) return remainingTotal; // 最後一期自動校正尾差
+
+      const newBaseMonthly = Math.round(total / totalM);
+      const expectedPaidSoFar = newBaseMonthly * paidM;
+      const diff = expectedPaidSoFar - paidAmt; // 正數代表之前少付(本期加回)，負數代表之前多付(本期抵扣)
+      let nextPayment = newBaseMonthly + diff;
+
+      // 若前期溢繳太多導致本期抵扣後 <= 0，則本期扣 0 元，溢繳餘額自動遞延至再下一期
+      if (nextPayment < 0) nextPayment = 0;
+      if (nextPayment > remainingTotal) nextPayment = remainingTotal;
+      return nextPayment;
     }
 
-    // 計算目前進行中的員工無息分期「本期應扣總額」
     function getActiveInstallmentMonthlyDue() {
       let totalDue = 0;
       appState.cashFlows.forEach(item => {
-        if (item.類型 === '員工無息分期' && item.狀態 === '扣款中' && Number(item.已扣期數) < Number(item.分期總月數)) {
-          totalDue += Math.round(Number(item.總金額) / Number(item.分期總月數));
-        }
+        totalDue += getInstallmentNextDue(item);
       });
       return totalDue;
     }
 
+    // ==================== 損益表與額外收入邏輯 ====================
     function recalcIncomePreview() {
       const gross = Number(document.getElementById('inGrossSalary').value) || 0;
       const pEmp = Number(document.getElementById('pctEmp').value) || 0;
@@ -443,52 +758,6 @@
       document.getElementById('prevResAmt').textContent = `$${resAmt.toLocaleString()}`;
     }
 
-    async function postToCloud(payload) {
-      if (!gasUrl) return;
-      try {
-        const res = await fetch(gasUrl, {
-          method: 'POST',
-          body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-        if (json.status === 'success') {
-          appState = json.data;
-          saveLocal();
-        }
-      } catch (err) {
-        console.warn('雲端寫入失敗，已暫存本地:', err);
-      }
-    }
-
-    async function syncFromCloud() {
-      if (!gasUrl) {
-        alert('尚未設定 Google Sheet 網址喔！請先點右上角 ⚙️ 貼上部署網址。');
-        return;
-      }
-      const btn = document.getElementById('syncBtn');
-      btn.textContent = '⏳ 同步中...';
-      try {
-        const res = await fetch(gasUrl);
-        const json = await res.json();
-        if (json.status === 'success') {
-          appState = json.data;
-          saveLocal();
-          btn.textContent = '✅ 已同步';
-          setTimeout(() => btn.textContent = '🔄 同步雲端', 1500);
-        }
-      } catch (e) {
-        alert('同步失敗，請檢查網址權限是否設為「所有人」');
-        btn.textContent = '🔄 同步雲端';
-      }
-    }
-
-    function saveGasUrl() {
-      gasUrl = document.getElementById('gasUrlInput').value.trim();
-      localStorage.setItem('honeymoon_gas_url', gasUrl);
-      toggleModal('settingsModal');
-      if (gasUrl) syncFromCloud();
-    }
-
     async function submitIncomeRecord() {
       const gross = Number(document.getElementById('inGrossSalary').value) || 0;
       const pEmp = Number(document.getElementById('pctEmp').value) || 0;
@@ -501,84 +770,350 @@
       const empNet = Math.max(0, empGross - deduct);
       const today = new Date().toISOString().slice(0, 10);
 
-      const record = {
-        date: today,
-        month: today.slice(0, 7),
-        grossIncome: gross,
-        empPct: pEmp,
-        opPct: pOp,
-        invPct: pInv,
-        resPct: pRes,
-        installmentDeducted: deduct,
-        netEmpTransfer: empNet,
-        note: deduct > 0 ? `已自動內扣分期 $${deduct.toLocaleString()}` : '標準水庫分配'
-      };
-
-      // 更新進行中分期期數
-      for (let item of appState.cashFlows) {
+      // 推進所有進行中的無息分期
+      appState.cashFlows.forEach(item => {
         if (item.類型 === '員工無息分期' && item.狀態 === '扣款中') {
+          const due = getInstallmentNextDue(item);
+          const prevPaidAmt = item.已實扣累計金額 !== undefined
+            ? Number(item.已實扣累計金額)
+            : Math.round((Number(item.總金額) / Number(item.分期總月數)) * Number(item.已扣期數));
           item.已扣期數 = Number(item.已扣期數) + 1;
-          if (item.已扣期數 >= Number(item.分期總月數)) item.狀態 = '已結清';
-          if (gasUrl) await postToCloud({ action: 'advanceInstallment', id: item.編號 });
+          item.已實扣累計金額 = prevPaidAmt + due;
+          if (item.已實扣累計金額 >= Number(item.總金額) || item.已扣期數 >= Number(item.分期總月數)) {
+            item.狀態 = '已結清';
+          }
         }
-      }
+      });
 
       appState.incomeLogs.unshift({
-        日期: record.date, 月份: record.month, 入帳總薪資: record.grossIncome,
-        '員工比例%': record.empPct, '營運比例%': record.opPct, '投資比例%': record.invPct, '保留盈餘%': record.resPct,
-        本期分期內扣: record.installmentDeducted, 員工實領匯款額: record.netEmpTransfer, 備註: record.note
+        編號: 'INC-' + Date.now().toString().slice(-5),
+        日期: today,
+        月份: today.slice(0, 7),
+        入帳總薪資: gross,
+        '員工比例%': pEmp,
+        '營運比例%': pOp,
+        '投資比例%': pInv,
+        '保留盈餘%': pRes,
+        本期分期內扣: deduct,
+        員工實領匯款額: empNet,
+        備註: deduct > 0 ? `已自動內扣分期 $${deduct.toLocaleString()}` : '標準水庫分配'
       });
+
       saveLocal();
-      await postToCloud({ action: 'addIncome', record });
+      await pushAllToCloud(false);
       alert(`💖 入帳成功！本月請直接匯款 NT$ ${empNet.toLocaleString()} 給員工羽伶！`);
     }
 
+    function openEditIncome(id) {
+      const log = appState.incomeLogs.find(l => l.編號 === id);
+      if (!log) return;
+      document.getElementById('editIncId').value = id;
+      document.getElementById('edIncDate').value = log.日期;
+      document.getElementById('edIncGross').value = log.入帳總薪資;
+      document.getElementById('edIncEmp').value = log['員工比例%'];
+      document.getElementById('edIncOp').value = log['營運比例%'];
+      document.getElementById('edIncInv').value = log['投資比例%'];
+      document.getElementById('edIncRes').value = log['保留盈餘%'];
+      document.getElementById('edIncDeduct').value = log.本期分期內扣 || 0;
+      document.getElementById('edIncNote').value = log.備註 || '';
+      toggleModal('editIncomeModal');
+    }
+
+    async function saveEditedIncome() {
+      const id = document.getElementById('editIncId').value;
+      const log = appState.incomeLogs.find(l => l.編號 === id);
+      if (!log) return;
+      const gross = Number(document.getElementById('edIncGross').value) || 0;
+      const pEmp = Number(document.getElementById('edIncEmp').value) || 0;
+      const deduct = Number(document.getElementById('edIncDeduct').value) || 0;
+      log.日期 = document.getElementById('edIncDate').value;
+      log.月份 = log.日期.slice(0, 7);
+      log.入帳總薪資 = gross;
+      log['員工比例%'] = pEmp;
+      log['營運比例%'] = Number(document.getElementById('edIncOp').value) || 0;
+      log['投資比例%'] = Number(document.getElementById('edIncInv').value) || 0;
+      log['保留盈餘%'] = Number(document.getElementById('edIncRes').value) || 0;
+      log.本期分期內扣 = deduct;
+      log.員工實領匯款額 = Math.max(0, Math.round(gross * (pEmp / 100)) - deduct);
+      log.備註 = document.getElementById('edIncNote').value;
+      toggleModal('editIncomeModal');
+      saveLocal();
+      await pushAllToCloud(false);
+    }
+
+    async function deleteIncome(id) {
+      if (!confirm('確定要刪除這筆損益紀錄嗎？')) return;
+      appState.incomeLogs = appState.incomeLogs.filter(l => l.編號 !== id);
+      saveLocal();
+      await pushAllToCloud(false);
+    }
+
+    // 公司額外收入 CRUD
+    function openExtraIncomeModal(editId = '') {
+      document.getElementById('editExtraId').value = editId;
+      if (editId) {
+        const item = appState.extraIncomes.find(x => x.編號 === editId);
+        document.getElementById('extraIncomeModalTitle').textContent = '✏️ 編輯公司額外收入';
+        document.getElementById('exDate').value = item.日期;
+        document.getElementById('exType').value = item.來源類型;
+        document.getElementById('exTitle').value = item.項目說明;
+        document.getElementById('exAmount').value = item.金額;
+        document.getElementById('exTargetPool').value = item.歸屬水庫;
+      } else {
+        document.getElementById('extraIncomeModalTitle').textContent = '💰 登記公司額外收入';
+        document.getElementById('exDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('exTitle').value = '';
+        document.getElementById('exAmount').value = '';
+      }
+      toggleModal('extraIncomeModal');
+    }
+
+    async function submitExtraIncome() {
+      const editId = document.getElementById('editExtraId').value;
+      const date = document.getElementById('exDate').value || new Date().toISOString().slice(0, 10);
+      const type = document.getElementById('exType').value;
+      const title = document.getElementById('exTitle').value.trim();
+      const amount = Number(document.getElementById('exAmount').value) || 0;
+      const pool = document.getElementById('exTargetPool').value;
+      if (!title || amount <= 0) return alert('請填寫項目說明與正確金額喔！');
+
+      if (editId) {
+        const item = appState.extraIncomes.find(x => x.編號 === editId);
+        Object.assign(item, { 日期: date, 來源類型: type, 項目說明: title, 金額: amount, 歸屬水庫: pool });
+      } else {
+        appState.extraIncomes.unshift({
+          編號: 'EX-' + Date.now().toString().slice(-5),
+          日期: date, 來源類型: type, 項目說明: title, 金額: amount, 歸屬水庫: pool
+        });
+      }
+      toggleModal('extraIncomeModal');
+      saveLocal();
+      await pushAllToCloud(false);
+    }
+
+    async function deleteExtraIncome(id) {
+      if (!confirm('確定要刪除這筆額外收入紀錄嗎？')) return;
+      appState.extraIncomes = appState.extraIncomes.filter(x => x.編號 !== id);
+      saveLocal();
+      await pushAllToCloud(false);
+    }
+
+    // ==================== 股票／基金雙向搜尋 ＋ 永豐大戶手續費試算 ====================
+    function onSymbolInput() {
+      const raw = document.getElementById('asSymbol').value.trim().toUpperCase();
+      const norm = normalizeSymbol(raw);
+      const found = SECURITY_DICT.find(s => s.symbol === raw || s.symbol === norm);
+      if (found) {
+        document.getElementById('asName').value = found.name;
+        document.getElementById('asCategory').value = found.cat;
+        recalcAssetFee();
+      }
+    }
+
+    function onNameInput() {
+      const val = document.getElementById('asName').value.trim();
+      if (!val) return;
+      const found = SECURITY_DICT.find(s => s.name === val || s.name.includes(val));
+      if (found) {
+        document.getElementById('asSymbol').value = found.symbol;
+        document.getElementById('asCategory').value = found.cat;
+        recalcAssetFee();
+      }
+    }
+
+    function recalcAssetFee() {
+      const cat = document.getElementById('asCategory').value;
+      const cost = Number(document.getElementById('asCost').value) || 0;
+      if (cost <= 0) {
+        document.getElementById('asFee').value = 0;
+      } else if (cat === '定期定額基金') {
+        document.getElementById('asFee').value = 0; // 定期定額基金通常0手續費，仍可手動改
+      } else {
+        // 永豐金大戶投電子下單牌告 0.1425% * 2折，最低1元
+        const fee = Math.max(1, Math.floor(cost * 0.001425 * 0.2));
+        document.getElementById('asFee').value = fee;
+      }
+      updateAssetTotalPreview();
+    }
+
+    function updateAssetTotalPreview() {
+      const cost = Number(document.getElementById('asCost').value) || 0;
+      const fee = Number(document.getElementById('asFee').value) || 0;
+      document.getElementById('asTotalCostPreview').textContent = `$${(cost + fee).toLocaleString()}`;
+    }
+
+    function openAssetModal(defaultCat = '股票/ETF', editTxId = '') {
+      document.getElementById('editAssetTxId').value = editTxId;
+      if (editTxId) {
+        const tx = appState.assetTx.find(t => t.編號 === editTxId);
+        document.getElementById('assetModalTitle').textContent = '✏️ 編輯單筆交易明細';
+        document.getElementById('asCategory').value = tx.類別 || '股票/ETF';
+        document.getElementById('asDate').value = tx.日期;
+        document.getElementById('asSymbol').value = normalizeSymbol(tx.代號);
+        document.getElementById('asName').value = tx.名稱;
+        document.getElementById('asShares').value = tx.股數;
+        document.getElementById('asCost').value = tx.成交金額;
+        document.getElementById('asFee').value = tx.手續費 || 0;
+      } else {
+        document.getElementById('assetModalTitle').textContent = defaultCat === '定期定額基金' ? '🌱 登記定期定額基金' : '📈 登記購入股票／ETF';
+        document.getElementById('asCategory').value = defaultCat;
+        document.getElementById('asDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('asSymbol').value = '';
+        document.getElementById('asName').value = '';
+        document.getElementById('asShares').value = '';
+        document.getElementById('asCost').value = '';
+        document.getElementById('asFee').value = 0;
+      }
+      updateAssetTotalPreview();
+      toggleModal('addAssetModal');
+    }
+
     async function submitAsset() {
-      const symbol = document.getElementById('asSymbol').value.trim().toUpperCase();
+      const editTxId = document.getElementById('editAssetTxId').value;
+      const cat = document.getElementById('asCategory').value;
+      const date = document.getElementById('asDate').value || new Date().toISOString().slice(0, 10);
+      const symbol = normalizeSymbol(document.getElementById('asSymbol').value);
       const name = document.getElementById('asName').value.trim() || symbol;
       const shares = Number(document.getElementById('asShares').value) || 0;
       const cost = Number(document.getElementById('asCost').value) || 0;
-      if (!symbol || shares <= 0) return alert('請填寫代號與股數喔！');
+      const fee = Number(document.getElementById('asFee').value) || 0;
+      const totalCost = cost + fee;
 
-      const today = new Date().toISOString().slice(0, 10);
-      const existing = appState.assets.find(a => a.代號 === symbol);
-      if (existing) {
-        existing.累計購入股數 = Number(existing.累計購入股數) + shares;
-        existing.總投入成本 = Number(existing.總投入成本) + cost;
-        existing.最後更新日 = today;
+      if (!symbol || shares <= 0) return alert('請填寫標的代號與股數／單位數喔！');
+
+      if (editTxId) {
+        const tx = appState.assetTx.find(t => t.編號 === editTxId);
+        Object.assign(tx, { 日期: date, 類別: cat, 代號: symbol, 名稱: name, 股數: shares, 成交金額: cost, 手續費: fee, 總成本: totalCost });
       } else {
-        appState.assets.push({ 代號: symbol, 名稱: name, 累計購入股數: shares, 總投入成本: cost, 最後更新日: today });
+        appState.assetTx.unshift({
+          編號: 'TX-' + Date.now().toString().slice(-5),
+          日期: date, 類別: cat, 代號: symbol, 名稱: name, 股數: shares, 成交金額: cost, 手續費: fee, 總成本: totalCost
+        });
       }
-      saveLocal();
+
       toggleModal('addAssetModal');
-      await postToCloud({ action: 'addAsset', asset: { symbol, name, shares, cost, lastDate: today } });
+      saveLocal();
+      await pushAllToCloud(false);
+    }
+
+    async function deleteAssetTx(txId) {
+      if (!confirm('確定要刪除這筆交易明細嗎？總股數與成本會自動重新計算。')) return;
+      appState.assetTx = appState.assetTx.filter(t => t.編號 !== txId);
+      saveLocal();
+      await pushAllToCloud(false);
+    }
+
+    function toggleAssetAccordion(key) {
+      expandedAssetKeys[key] = !expandedAssetKeys[key];
+      renderAll();
+    }
+
+    // ==================== 現金流與智慧分期編輯邏輯 ====================
+    function toggleInstallmentField() {
+      const type = document.getElementById('cfType').value;
+      const isInst = type === '員工無息分期';
+      document.getElementById('cfMonthsBox').classList.toggle('hidden', !isInst);
+      const editId = document.getElementById('editCfId').value;
+      document.getElementById('cfPaidEditBox').classList.toggle('hidden', !(isInst && editId));
+    }
+
+    function openCashFlowModal(editId = '') {
+      document.getElementById('editCfId').value = editId;
+      if (editId) {
+        const cf = appState.cashFlows.find(c => c.編號 === editId);
+        document.getElementById('cfModalTitle').textContent = '✏️ 編輯現金流／無息分期';
+        document.getElementById('cfDate').value = cf.日期;
+        document.getElementById('cfType').value = cf.類型;
+        document.getElementById('cfTitle').value = cf.項目說明;
+        document.getElementById('cfAmount').value = cf.總金額;
+        document.getElementById('cfMonths').value = cf.分期總月數 || 1;
+        const paidM = Number(cf.已扣期數) || 0;
+        const paidAmt = cf.已實扣累計金額 !== undefined
+          ? Number(cf.已實扣累計金額)
+          : Math.round((Number(cf.總金額) / Math.max(1, Number(cf.分期總月數))) * paidM);
+        document.getElementById('cfPaidMonths').value = paidM;
+        document.getElementById('cfPaidAmount').value = paidAmt;
+      } else {
+        document.getElementById('cfModalTitle').textContent = '🌊 登記水庫動用 / 員工無息分期';
+        document.getElementById('cfDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('cfType').value = '員工無息分期';
+        document.getElementById('cfTitle').value = '';
+        document.getElementById('cfAmount').value = '';
+        document.getElementById('cfMonths').value = 3;
+      }
+      toggleInstallmentField();
+      previewInstallmentEdit();
+      toggleModal('addCashFlowModal');
+    }
+
+    function previewInstallmentEdit() {
+      const editId = document.getElementById('editCfId').value;
+      const type = document.getElementById('cfType').value;
+      if (!editId || type !== '員工無息分期') return;
+
+      const total = Number(document.getElementById('cfAmount').value) || 0;
+      const totalM = Math.max(1, Number(document.getElementById('cfMonths').value) || 1);
+      const paidM = Number(document.getElementById('cfPaidMonths').value) || 0;
+      const paidAmt = Number(document.getElementById('cfPaidAmount').value) || 0;
+
+      const tempItem = { 類型: '員工無息分期', 狀態: '扣款中', 總金額: total, 分期總月數: totalM, 已扣期數: paidM, 已實扣累計金額: paidAmt };
+      const nextDue = getInstallmentNextDue(tempItem);
+      const baseM = Math.round(total / totalM);
+      const remTotal = Math.max(0, total - paidAmt);
+      const remM = Math.max(0, totalM - paidM);
+
+      let msg = `剩餘未還總額：$${remTotal.toLocaleString()}（剩 ${remM} 期）<br>`;
+      if (remTotal <= 0) {
+        msg += `✅ 已全額還清，儲存後將自動標記為「已結清」。`;
+      } else {
+        msg += `👉 <b>下一期預計實扣：$${nextDue.toLocaleString()}</b>（已自動調平前期差額），之後每期約 $${baseM.toLocaleString()}。`;
+      }
+      document.getElementById('cfSchedulePreview').innerHTML = msg;
     }
 
     async function submitCashFlow() {
+      const editId = document.getElementById('editCfId').value;
+      const date = document.getElementById('cfDate').value || new Date().toISOString().slice(0, 10);
       const type = document.getElementById('cfType').value;
       const title = document.getElementById('cfTitle').value.trim();
       const amount = Number(document.getElementById('cfAmount').value) || 0;
-      const months = type === '員工無息分期' ? (Number(document.getElementById('cfMonths').value) || 1) : 1;
+      const months = type === '員工無息分期' ? Math.max(1, Number(document.getElementById('cfMonths').value) || 1) : 1;
+
       if (!title || amount <= 0) return alert('請填寫項目與金額！');
 
-      const record = {
-        id: 'CF-' + Date.now().toString().slice(-4),
-        date: new Date().toISOString().slice(0, 10),
-        type, title, amount,
-        totalMonths: months,
-        paidMonths: type === '員工無息分期' ? 0 : 1,
-        status: type === '員工無息分期' ? '扣款中' : '已結清'
-      };
+      if (editId) {
+        const cf = appState.cashFlows.find(c => c.編號 === editId);
+        const paidM = type === '員工無息分期' ? (Number(document.getElementById('cfPaidMonths').value) || 0) : 1;
+        const paidAmt = type === '員工無息分期' ? (Number(document.getElementById('cfPaidAmount').value) || 0) : amount;
+        const status = (type === '員工無息分期' && paidAmt < amount && paidM < months) ? '扣款中' : '已結清';
+        Object.assign(cf, {
+          日期: date, 類型: type, 項目說明: title, 總金額: amount,
+          分期總月數: months, 已扣期數: paidM, 已實扣累計金額: paidAmt, 狀態: status
+        });
+      } else {
+        appState.cashFlows.unshift({
+          編號: 'CF-' + Date.now().toString().slice(-5),
+          日期: date, 類型: type, 項目說明: title, 總金額: amount,
+          分期總月數: months,
+          已扣期數: type === '員工無息分期' ? 0 : 1,
+          已實扣累計金額: type === '員工無息分期' ? 0 : amount,
+          狀態: type === '員工無息分期' ? '扣款中' : '已結清'
+        });
+      }
 
-      appState.cashFlows.unshift({
-        編號: record.id, 日期: record.date, 類型: record.type, 項目說明: record.title,
-        總金額: record.amount, 分期總月數: record.totalMonths, 已扣期數: record.paidMonths, 狀態: record.status
-      });
-      saveLocal();
       toggleModal('addCashFlowModal');
-      await postToCloud({ action: 'addCashFlow', record });
+      saveLocal();
+      await pushAllToCloud(false);
     }
 
+    async function deleteCashFlow(id) {
+      if (!confirm('確定要刪除這筆現金流／分期紀錄嗎？')) return;
+      appState.cashFlows = appState.cashFlows.filter(c => c.編號 !== id);
+      saveLocal();
+      await pushAllToCloud(false);
+    }
+
+    // ==================== 年度報酬率 ====================
     async function submitAnnualReturn() {
       const year = document.getElementById('yrLabel').value.trim();
       const startA = Number(document.getElementById('yrStart').value) || 0;
@@ -587,41 +1122,53 @@
       const denom = startA + (netIn / 2);
       const rate = denom > 0 ? (((endA - startA - netIn) / denom) * 100).toFixed(2) + '%' : '0.00%';
 
-      const record = { year, startAssets: startA, netContribution: netIn, endAssets: endA, returnRate: rate };
       appState.annualReturns.unshift({
         年度: year, 年初總資產: startA, 年度淨投入本金: netIn, 年底總資產: endA, '年度真實報酬率%': rate
       });
-      saveLocal();
       toggleModal('addReturnModal');
-      await postToCloud({ action: 'addAnnualReturn', record });
+      saveLocal();
+      await pushAllToCloud(false);
     }
 
+    async function deleteAnnualReturn(idx) {
+      if (!confirm('確定要刪除這筆年度報酬紀錄嗎？')) return;
+      appState.annualReturns.splice(idx, 1);
+      saveLocal();
+      await pushAllToCloud(false);
+    }
+
+    // ==================== 畫面渲染與水庫總算 ====================
     function renderAll() {
       recalcIncomePreview();
 
-      // 計算四大水庫總累積金額
+      // 1. 計算四大水庫累計額
       let totalInvAllocated = 0;
       let totalResAllocated = 0;
+
       appState.incomeLogs.forEach(log => {
         const g = Number(log.入帳總薪資) || 0;
         totalInvAllocated += Math.round(g * (Number(log['投資比例%']) / 100));
         totalResAllocated += Math.round(g * (Number(log['保留盈餘%']) / 100)) + (Number(log.本期分期內扣) || 0);
       });
 
-      // 計算買股總投入成本
-      let totalStockCost = 0;
-      appState.assets.forEach(a => totalStockCost += Number(a.總投入成本) || 0);
+      // 加入公司額外收入（股息／獎金）
+      (appState.extraIncomes || []).forEach(ex => {
+        const amt = Number(ex.金額) || 0;
+        if (ex.歸屬水庫 === '投資雪球水庫') totalInvAllocated += amt;
+        else totalResAllocated += amt;
+      });
 
-      // 計算保留盈餘已流出金額
+      // 買股＋基金總投入成本（含手續費）
+      let totalStockCost = 0;
+      (appState.assetTx || []).forEach(tx => {
+        const c = Number(tx.總成本) || ((Number(tx.成交金額) || 0) + (Number(tx.手續費) || 0));
+        totalStockCost += c;
+      });
+
+      // 保留盈餘流出（直出＋無息分期墊付總額）
       let totalResOut = 0;
-      let unpaidInstallments = 0;
-      appState.cashFlows.forEach(cf => {
+      (appState.cashFlows || []).forEach(cf => {
         totalResOut += Number(cf.總金額) || 0;
-        if (cf.類型 === '員工無息分期' && cf.狀態 === '扣款中') {
-          const perM = Math.round(Number(cf.總金額) / Number(cf.分期總月數));
-          const remM = Number(cf.分期總月數) - Number(cf.已扣期數);
-          unpaidInstallments += perM * remM;
-        }
       });
 
       const investCashLeft = totalInvAllocated - totalStockCost;
@@ -634,81 +1181,195 @@
       document.getElementById('bsInvestCashBalance').textContent = `$${investCashLeft.toLocaleString()}`;
       document.getElementById('bsReserveCashBalance').textContent = `$${reserveCashLeft.toLocaleString()}`;
 
-      // 進度條（假設第一階段蜜月基金里程碑 100 萬）
       const pct = Math.min(100, Math.max(5, Math.round((totalWealth / 1000000) * 100)));
       document.getElementById('honeymoonProgressBar').style.width = pct + '%';
 
-      // 渲染損益歷史
-      document.getElementById('incomeHistoryList').innerHTML = appState.incomeLogs.map(l => `
-        <div class="bg-white/90 p-3 rounded-xl border border-pink-100 flex justify-between items-center">
-          <div>
-            <div class="font-bold text-rose-900">${l.月份} 入帳 $${Number(l.入帳總薪資).toLocaleString()}</div>
-            <div class="text-[11px] text-gray-400">${l.備註 || ''}</div>
-          </div>
-          <div class="text-right">
-            <div class="text-[11px] text-rose-500">員工實匯</div>
-            <div class="font-bold text-pink-600 text-sm">$${Number(l.員工實領匯款額).toLocaleString()}</div>
-          </div>
-        </div>
-      `).join('');
-
-      // 渲染股票列項（只看股數與花費）
-      document.getElementById('assetListContainer').innerHTML = appState.assets.map(a => `
-        <div class="bg-white p-3.5 rounded-xl border border-pink-100 flex justify-between items-center">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-rose-900 text-sm">${a.代號}</span>
-              <span class="text-xs text-gray-500">${a.名稱}</span>
+      // 2. 渲染額外收入列表
+      document.getElementById('extraIncomeList').innerHTML = (appState.extraIncomes || []).length
+        ? appState.extraIncomes.map(ex => `
+          <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 flex justify-between items-center">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">${ex.來源類型}</span>
+                <span class="font-bold text-rose-900">${ex.項目說明}</span>
+              </div>
+              <div class="text-[11px] text-gray-500 mt-0.5">${ex.日期} ・ 注入「${ex.歸屬水庫}」</div>
             </div>
-            <div class="text-[11px] text-gray-400 mt-1">累計投入成本：$${Number(a.總投入成本).toLocaleString()}</div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-emerald-700">+$${Number(ex.金額).toLocaleString()}</span>
+              <button onclick="openExtraIncomeModal('${ex.編號}')" class="text-gray-400 hover:text-rose-600">✏️</button>
+              <button onclick="deleteExtraIncome('${ex.編號}')" class="text-gray-400 hover:text-red-500">🗑️</button>
+            </div>
           </div>
-          <div class="text-right">
-            <div class="text-[11px] text-rose-400">累計股數(財富)</div>
-            <div class="font-extrabold text-lg text-rose-700">${Number(a.累計購入股數).toLocaleString()} <span class="text-xs font-normal">股</span></div>
-          </div>
-        </div>
-      `).join('');
+        `).join('')
+        : '<div class="text-gray-400 text-center py-2">尚無額外配息或獎金紀錄</div>';
 
-      // 渲染年度報酬率
-      document.getElementById('annualReturnList').innerHTML = appState.annualReturns.map(r => `
+      // 3. 渲染歷月損益明細
+      document.getElementById('incomeHistoryList').innerHTML = (appState.incomeLogs || []).length
+        ? appState.incomeLogs.map(l => `
+          <div class="bg-white/90 p-3 rounded-xl border border-pink-100 flex justify-between items-center">
+            <div>
+              <div class="font-bold text-rose-900">${l.月份} 入帳 $${Number(l.入帳總薪資).toLocaleString()}</div>
+              <div class="text-[11px] text-gray-400">${l.日期} ・ ${l.備註 || ''}</div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="text-right">
+                <div class="text-[10px] text-rose-500">員工實匯</div>
+                <div class="font-bold text-pink-600 text-sm">$${Number(l.員工實領匯款額).toLocaleString()}</div>
+              </div>
+              <button onclick="openEditIncome('${l.編號}')" class="text-gray-400 hover:text-rose-600 text-sm">✏️</button>
+              <button onclick="deleteIncome('${l.編號}')" class="text-gray-400 hover:text-red-500 text-sm">🗑️</button>
+            </div>
+          </div>
+        `).join('')
+        : '<div class="text-gray-400 text-center py-3">尚未建立月薪入帳紀錄</div>';
+
+      // 4. 合併渲染「股票/ETF」與「定期定額基金」（點擊展開最近5筆）
+      renderAssetCategory('股票/ETF', 'stockListContainer', '股');
+      renderAssetCategory('定期定額基金', 'fundListContainer', '單位');
+
+      // 5. 年度報酬率
+      document.getElementById('annualReturnList').innerHTML = (appState.annualReturns || []).map((r, idx) => `
         <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-200 flex justify-between items-center">
           <div>
             <div class="font-bold text-amber-900">${r.年度} 年度結算</div>
             <div class="text-[11px] text-amber-700">淨投入 $${Number(r.年度淨投入本金).toLocaleString()} → 年底 $${Number(r.年底總資產).toLocaleString()}</div>
           </div>
-          <div class="font-extrabold text-base text-emerald-700">${r['年度真實報酬率%']}</div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base text-emerald-700">${r['年度真實報酬率%']}</span>
+            <button onclick="deleteAnnualReturn(${idx})" class="text-gray-400 hover:text-red-500">🗑️</button>
+          </div>
         </div>
       `).join('');
 
-      // 渲染內部負債
-      const activeInst = appState.cashFlows.filter(c => c.類型 === '員工無息分期' && c.狀態 === '扣款中');
+      // 6. 內部應收帳款（無息分期未還餘額）
+      const activeInst = (appState.cashFlows || []).filter(c => c.類型 === '員工無息分期' && c.狀態 === '扣款中');
       document.getElementById('bsLiabilityList').innerHTML = activeInst.length ? activeInst.map(c => {
-        const perM = Math.round(Number(c.總金額) / Number(c.分期總月數));
-        const rem = perM * (Number(c.分期總月數) - Number(c.已扣期數));
+        const total = Number(c.總金額) || 0;
+        const paidAmt = c.已實扣累計金額 !== undefined
+          ? Number(c.已實扣累計金額)
+          : Math.round((total / Math.max(1, Number(c.分期總月數))) * Number(c.已扣期數));
+        const rem = Math.max(0, total - paidAmt);
+        const nextDue = getInstallmentNextDue(c);
         return `
           <div class="bg-amber-50 p-3 rounded-xl flex justify-between items-center">
             <div>
               <div class="font-bold text-amber-900">${c.項目說明}</div>
-              <div class="text-[11px] text-amber-700">進度：已扣 ${c.已扣期數}/${c.分期總月數} 期（每月內扣 $${perM.toLocaleString()}）</div>
+              <div class="text-[11px] text-amber-700">進度：已扣 ${c.已扣期數}/${c.分期總月數} 期（已還 $${paidAmt.toLocaleString()}・下期扣 $${nextDue.toLocaleString()}）</div>
             </div>
             <div class="font-bold text-amber-900">未還 $${rem.toLocaleString()}</div>
           </div>
         `;
       }).join('') : '<div class="text-gray-400 text-center py-2">目前無任何員工分期欠款，零負債一身輕 ✨</div>';
 
-      // 渲染現金流列表
-      document.getElementById('cashFlowList').innerHTML = appState.cashFlows.map(c => `
-        <div class="bg-white p-3 rounded-xl border border-pink-100 flex justify-between items-center">
-          <div>
-            <span class="text-[10px] px-2 py-0.5 rounded-full ${c.類型 === '員工無息分期' ? 'bg-amber-100 text-amber-800' : 'bg-pink-100 text-pink-700'}">${c.類型}</span>
-            <div class="font-bold text-rose-900 mt-1">${c.項目說明}</div>
-            <div class="text-[11px] text-gray-400">${c.日期} ・ ${c.狀態}</div>
-          </div>
-          <div class="font-bold text-rose-800 text-sm">-$${Number(c.總金額).toLocaleString()}</div>
-        </div>
-      `).join('');
+      // 7. 現金流量列表（支援編輯／刪除）
+      document.getElementById('cashFlowList').innerHTML = (appState.cashFlows || []).length
+        ? appState.cashFlows.map(c => {
+          const isInst = c.類型 === '員工無息分期';
+          const paidAmt = c.已實扣累計金額 !== undefined ? Number(c.已實扣累計金額) : 0;
+          const subInfo = isInst
+            ? `${c.日期} ・ ${c.狀態} (${c.已扣期數}/${c.分期總月數}期，已扣 $${paidAmt.toLocaleString()})`
+            : `${c.日期} ・ ${c.狀態}`;
+          return `
+            <div class="bg-white p-3 rounded-xl border border-pink-100 flex justify-between items-center">
+              <div>
+                <span class="text-[10px] px-2 py-0.5 rounded-full ${isInst ? 'bg-amber-100 text-amber-800' : 'bg-pink-100 text-pink-700'}">${c.類型}</span>
+                <div class="font-bold text-rose-900 mt-1">${c.項目說明}</div>
+                <div class="text-[11px] text-gray-400">${subInfo}</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-rose-800 text-sm">-$${Number(c.總金額).toLocaleString()}</span>
+                <button onclick="openCashFlowModal('${c.編號}')" class="text-gray-400 hover:text-rose-600 text-sm">✏️</button>
+                <button onclick="deleteCashFlow('${c.編號}')" class="text-gray-400 hover:text-red-500 text-sm">🗑️</button>
+              </div>
+            </div>
+          `;
+        }).join('')
+        : '<div class="text-gray-400 text-center py-3">尚無水庫現金流出紀錄</div>';
     }
 
+    function renderAssetCategory(categoryName, containerId, unitLabel) {
+      const container = document.getElementById(containerId);
+      const txs = (appState.assetTx || []).filter(t => (t.類別 || '股票/ETF') === categoryName);
+
+      if (!txs.length) {
+        container.innerHTML = `<div class="text-gray-400 text-xs text-center py-3">尚未登記任何${categoryName}</div>`;
+        return;
+      }
+
+      // 依標準化代號合併
+      const grouped = {};
+      txs.forEach(t => {
+        const sym = normalizeSymbol(t.代號);
+        if (!grouped[sym]) {
+          grouped[sym] = {
+            symbol: sym,
+            name: t.名稱 || sym,
+            totalShares: 0,
+            totalCost: 0,
+            totalFee: 0,
+            records: []
+          };
+        }
+        const cost = Number(t.總成本) || ((Number(t.成交金額) || 0) + (Number(t.手續費) || 0));
+        grouped[sym].totalShares += Number(t.股數) || 0;
+        grouped[sym].totalCost += cost;
+        grouped[sym].totalFee += Number(t.手續費) || 0;
+        grouped[sym].records.push(t);
+      });
+
+      container.innerHTML = Object.values(grouped).map(g => {
+        const key = `${categoryName}_${g.symbol}`;
+        const isOpen = !!expandedAssetKeys[key];
+        const recent5 = g.records.slice(0, 5);
+        const avgPrice = g.totalShares > 0 ? (g.totalCost / g.totalShares).toFixed(2) : '0';
+
+        return `
+          <div class="bg-white rounded-xl border border-pink-100 overflow-hidden transition">
+            <div onclick="toggleAssetAccordion('${key}')" class="p-3.5 flex justify-between items-center cursor-pointer hover:bg-rose-50/40">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-extrabold text-rose-900 text-sm">${g.symbol}</span>
+                  <span class="text-xs font-medium text-gray-600">${g.name}</span>
+                  <span class="text-[10px] text-rose-400 bg-rose-50 px-1.5 py-0.5 rounded-full">${isOpen ? '▲ 收合明細' : '▼ 最近5筆'}</span>
+                </div>
+                <div class="text-[11px] text-gray-400 mt-1">
+                  累計成本：$${g.totalCost.toLocaleString()}（含手續費 $${g.totalFee.toLocaleString()}・均價 $${avgPrice}）
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-[11px] text-rose-400">累計庫存</div>
+                <div class="font-extrabold text-lg text-rose-700">${g.totalShares.toLocaleString()} <span class="text-xs font-normal">${unitLabel}</span></div>
+              </div>
+            </div>
+
+            ${isOpen ? `
+              <div class="bg-rose-50/50 border-t border-pink-100 px-3.5 py-2.5 space-y-1.5 text-xs">
+                <div class="flex justify-between text-[10px] text-rose-400 font-medium">
+                  <span>最近 ${recent5.length} 筆交易紀錄（完整歷史已存雲端）</span>
+                  <span>共 ${g.records.length} 筆</span>
+                </div>
+                ${recent5.map(r => `
+                  <div class="bg-white px-2.5 py-2 rounded-lg border border-pink-100 flex justify-between items-center">
+                    <div>
+                      <span class="font-bold text-rose-800">${r.日期}</span>
+                      <span class="text-gray-600 ml-1.5">+${Number(r.股數).toLocaleString()} ${unitLabel}</span>
+                      <span class="text-gray-400 text-[11px] ml-1">($${Number(r.成交金額).toLocaleString()} + 費$${Number(r.手續費 || 0)})</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button onclick="event.stopPropagation(); openAssetModal('${categoryName}', '${r.編號}')" class="text-gray-400 hover:text-rose-600">✏️</button>
+                      <button onclick="event.stopPropagation(); deleteAssetTx('${r.編號}')" class="text-gray-400 hover:text-red-500">🗑️</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    initUI();
     renderAll();
   </script>
 </body>
