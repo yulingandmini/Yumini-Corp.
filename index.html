@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Yumini-Corp. 羽伶迷你控股 v3.1</title>
+  <title>Yumini-Corp. 羽伶迷你控股 v3.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #243447;
-      --ink-soft: #47617d;
-      --muted: #7b8da1;
-      --line: #d9e2ec;
+      --ink: #22384f;
+      --ink-soft: #41698c;
+      --muted: #7490aa;
+      --line: #c9d9e8;
       --surface: #ffffff;
-      --surface-soft: #f2f6fa;
-      --accent: #496b8a;
-      --accent-dark: #3b5a76;
-      --accent-soft: #e3edf5;
+      --surface-soft: #eaf2f8;
+      --accent: #5d84a8;
+      --accent-dark: #4a6f92;
+      --accent-soft: #d9e8f3;
       --positive: #477a6d;
     }
     * { -webkit-tap-highlight-color: transparent; }
     body {
       font-family: Inter, 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #edf1f5;
+      background: linear-gradient(180deg, #e6eef5 0%, #eef3f7 42%, #f4f7f9 100%);
       color: var(--ink);
       min-height: 100vh;
       letter-spacing: .01em;
     }
     header {
-      background: rgba(248, 250, 252, .94) !important;
+      background: rgba(244, 248, 251, .94) !important;
       border-color: var(--line) !important;
       backdrop-filter: blur(14px);
     }
@@ -50,7 +50,7 @@
       color: #fff !important;
       box-shadow: none !important;
     }
-    #honeymoonProgressBar { background: #7192b2 !important; }
+    #honeymoonProgressBar { background: #7fa3c2 !important; }
     input, select, textarea {
       background: #fff;
       color: var(--ink);
@@ -88,7 +88,7 @@
       padding: 9px 12px;
     }
     .allocation-head {
-      background: var(--surface-soft);
+      background: #dfeaf3;
       color: var(--muted);
       font-size: 11px;
       font-weight: 600;
@@ -97,7 +97,7 @@
     .allocation-head span:nth-child(2), .allocation-head span:nth-child(3) { text-align: right; }
     .allocation-row { border-top: 1px solid #e6edf3; }
     .allocation-row:first-of-type { border-top: 0; }
-    .allocation-row.reserve { background: #f4f8f7; }
+    .allocation-row.reserve { background: #e9f2ee; }
     .allocation-name { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; }
     .allocation-name small { display: block; font-size: 10px; font-weight: 500; color: var(--muted); }
     .allocation-input { position: relative; }
@@ -124,11 +124,14 @@
       .allocation-input input { font-size: 13px; padding-right: 19px; }
     }
 
-    nav .grid { background: #dde6ef !important; border-color: transparent !important; }
+    nav .grid { background: #d7e5f0 !important; border-color: transparent !important; }
     nav button { color: var(--ink-soft); }
     h1, h2, h3 { letter-spacing: .01em; }
     main .glass-card, section .glass-card { border-radius: 18px; }
     #heroTotalWealth { font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+
+    section .glass-card { background: linear-gradient(135deg, #f7fbfe 0%, #e9f2f8 100%); }
+    main .glass-card { border-top: 3px solid #c7dcee; }
   </style>
 </head>
 <body class="pb-24">
@@ -140,7 +143,7 @@
         <div class="flex items-center gap-1.5">
 
           <h1 class="font-bold text-base sm:text-lg text-rose-800 tracking-wide">羽伶迷你控股</h1>
-          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v3.1</span>
+          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v3.2</span>
         </div>
         <p class="text-[11px] text-rose-400">Yumini-Corp. 一人財富自由控股</p>
       </div>
