@@ -109,33 +109,34 @@
         <div class="space-y-3">
           <div>
             <label class="block text-xs font-medium text-rose-700 mb-1">本月公司入帳總薪資 (NT$)</label>
-            <input type="number" id="inGrossSalary" value="100000" oninput="recalcIncomePreview()"
+            <input type="number" id="inGrossSalary" value="100000" min="0" oninput="onAllocationGrossInput('main')"
               class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-lg font-bold text-rose-900 focus:outline-none focus:ring-2 focus:ring-pink-300" />
           </div>
 
-          <div class="grid grid-cols-4 gap-2">
-            <div>
-              <label class="block text-[11px] text-rose-600 mb-1">員工薪水 %</label>
-              <input type="number" id="pctEmp" value="20" oninput="recalcIncomePreview()"
-                class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" />
+          <p class="text-[11px] text-rose-400">每個水庫都可以填 % 或金額，另一個會自動換算；差額自動補到保留盈餘，總和固定校正為 100%。</p>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+            <div class="bg-white/70 rounded-xl border border-pink-100 p-2 space-y-1.5">
+              <label class="block text-[11px] font-bold text-rose-600">員工薪水</label>
+              <div class="flex items-center gap-1"><input type="number" id="pctEmp" value="20" min="0" step="0.01" oninput="onAllocationInput('main','Emp','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
+              <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="amtEmp" value="20000" min="0" step="1" oninput="onAllocationInput('main','Emp','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /></div>
             </div>
-            <div>
-              <label class="block text-[11px] text-rose-600 mb-1">固定營運 %</label>
-              <input type="number" id="pctOp" value="35" oninput="recalcIncomePreview()"
-                class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" />
+            <div class="bg-white/70 rounded-xl border border-pink-100 p-2 space-y-1.5">
+              <label class="block text-[11px] font-bold text-rose-600">固定營運</label>
+              <div class="flex items-center gap-1"><input type="number" id="pctOp" value="35" min="0" step="0.01" oninput="onAllocationInput('main','Op','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
+              <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="amtOp" value="35000" min="0" step="1" oninput="onAllocationInput('main','Op','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /></div>
             </div>
-            <div>
-              <label class="block text-[11px] text-rose-600 mb-1">長期投資 %</label>
-              <input type="number" id="pctInv" value="35" oninput="recalcIncomePreview()"
-                class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" />
+            <div class="bg-white/70 rounded-xl border border-pink-100 p-2 space-y-1.5">
+              <label class="block text-[11px] font-bold text-rose-600">長期投資</label>
+              <div class="flex items-center gap-1"><input type="number" id="pctInv" value="35" min="0" step="0.01" oninput="onAllocationInput('main','Inv','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
+              <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="amtInv" value="35000" min="0" step="1" oninput="onAllocationInput('main','Inv','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /></div>
             </div>
-            <div>
-              <label class="block text-[11px] text-rose-600 mb-1">保留盈餘 %</label>
-              <input type="number" id="pctRes" value="10" oninput="recalcIncomePreview()"
-                class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" />
+            <div class="bg-emerald-50/80 rounded-xl border border-emerald-100 p-2 space-y-1.5">
+              <label class="block text-[11px] font-bold text-emerald-700">保留盈餘（自動校正）</label>
+              <div class="flex items-center gap-1"><input type="number" id="pctRes" value="10" min="0" step="0.01" oninput="onAllocationInput('main','Res','pct')" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 text-center font-bold text-emerald-800 text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
+              <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="amtRes" value="10000" min="0" step="1" oninput="onAllocationInput('main','Res','amt')" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 text-center font-bold text-emerald-800 text-sm" /></div>
             </div>
           </div>
-          <p id="pctWarning" class="text-xs text-red-500 hidden">⚠️ 四項比例加總目前不是 100%，請檢查一下喔！</p>
+          <p id="pctWarning" class="text-xs text-red-500 hidden"></p>
         </div>
 
         <div class="mt-4 bg-rose-50/80 rounded-xl p-3.5 border border-pink-200 space-y-2 text-xs">
@@ -243,7 +244,7 @@
             <h2 class="font-bold text-rose-900 text-base">✨ 年度資產報酬率檢視表</h2>
             <p class="text-[11px] text-rose-400">每年底結算一次，確認複利雪球有認真長大</p>
           </div>
-          <button onclick="toggleModal('addReturnModal')" class="text-xs bg-amber-100 text-amber-800 px-3 py-1.5 rounded-xl font-bold">
+          <button onclick="openAnnualReturnModal()" class="text-xs bg-amber-100 text-amber-800 px-3 py-1.5 rounded-xl font-bold">
             ＋ 記錄年度報酬
           </button>
         </div>
@@ -389,27 +390,33 @@
         </div>
         <div>
           <label class="block text-xs text-gray-500 mb-1">入帳總薪資 (NT$)</label>
-          <input type="number" id="edIncGross" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+          <input type="number" id="edIncGross" min="0" oninput="onAllocationGrossInput('edit')" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm" />
         </div>
       </div>
-      <div class="grid grid-cols-4 gap-2">
-        <div>
-          <label class="block text-[11px] text-gray-500 mb-1">員工%</label>
-          <input type="number" id="edIncEmp" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" />
+      <p class="text-[11px] text-rose-400">% 和金額都可以填，另一個會自動換算；差額自動補到保留盈餘，總和固定校正為 100%。</p>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="bg-rose-50/60 rounded-xl border border-pink-100 p-2 space-y-1.5">
+          <label class="block text-[11px] font-bold text-gray-600">員工薪水</label>
+          <div class="flex items-center gap-1"><input type="number" id="edIncEmp" min="0" step="0.01" oninput="onAllocationInput('edit','Emp','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
+          <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="edAmtEmp" min="0" step="1" oninput="onAllocationInput('edit','Emp','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /></div>
         </div>
-        <div>
-          <label class="block text-[11px] text-gray-500 mb-1">營運%</label>
-          <input type="number" id="edIncOp" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" />
+        <div class="bg-rose-50/60 rounded-xl border border-pink-100 p-2 space-y-1.5">
+          <label class="block text-[11px] font-bold text-gray-600">固定營運</label>
+          <div class="flex items-center gap-1"><input type="number" id="edIncOp" min="0" step="0.01" oninput="onAllocationInput('edit','Op','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
+          <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="edAmtOp" min="0" step="1" oninput="onAllocationInput('edit','Op','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /></div>
         </div>
-        <div>
-          <label class="block text-[11px] text-gray-500 mb-1">投資%</label>
-          <input type="number" id="edIncInv" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" />
+        <div class="bg-rose-50/60 rounded-xl border border-pink-100 p-2 space-y-1.5">
+          <label class="block text-[11px] font-bold text-gray-600">長期投資</label>
+          <div class="flex items-center gap-1"><input type="number" id="edIncInv" min="0" step="0.01" oninput="onAllocationInput('edit','Inv','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
+          <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="edAmtInv" min="0" step="1" oninput="onAllocationInput('edit','Inv','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /></div>
         </div>
-        <div>
-          <label class="block text-[11px] text-gray-500 mb-1">保留%</label>
-          <input type="number" id="edIncRes" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" />
+        <div class="bg-emerald-50/80 rounded-xl border border-emerald-100 p-2 space-y-1.5">
+          <label class="block text-[11px] font-bold text-emerald-700">保留盈餘（自動校正）</label>
+          <div class="flex items-center gap-1"><input type="number" id="edIncRes" min="0" step="0.01" oninput="onAllocationInput('edit','Res','pct')" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 text-center text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
+          <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="edAmtRes" min="0" step="1" oninput="onAllocationInput('edit','Res','amt')" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 text-center text-sm" /></div>
         </div>
       </div>
+      <p id="edPctWarning" class="text-xs text-red-500 hidden"></p>
       <div class="grid grid-cols-2 gap-2">
         <div>
           <label class="block text-xs text-gray-500 mb-1">本期分期內扣 (NT$)</label>
@@ -482,7 +489,8 @@
   <!-- 5. 年度報酬率 Modal -->
   <div id="addReturnModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl border border-pink-100">
-      <h3 class="font-bold text-rose-900 text-base">✨ 計算年度真實報酬率</h3>
+      <h3 class="font-bold text-rose-900 text-base" id="annualReturnModalTitle">✨ 計算年度真實報酬率</h3>
+      <input type="hidden" id="editReturnIdx" value="" />
       <p class="text-[11px] text-gray-500">公式：(年底總市值 − 年初總市值 − 本年新投入本金) ÷ (年初總市值 + 本年新投入本金÷2)</p>
       <div class="grid grid-cols-2 gap-2">
         <div>
@@ -733,23 +741,123 @@
     }
 
     // ==================== 損益表與額外收入邏輯 ====================
+
+    // ==================== 四大水庫 %／金額雙向換算 ====================
+    // 規則：改員工／營運／投資時，差額自動補到保留盈餘；
+    // 若直接改保留盈餘，則由長期投資吸收差額，確保總和永遠校正為 100%。
+    const ALLOCATION_FIELDS = {
+      main: {
+        gross: 'inGrossSalary', warning: 'pctWarning',
+        pct: { Emp: 'pctEmp', Op: 'pctOp', Inv: 'pctInv', Res: 'pctRes' },
+        amt: { Emp: 'amtEmp', Op: 'amtOp', Inv: 'amtInv', Res: 'amtRes' }
+      },
+      edit: {
+        gross: 'edIncGross', warning: 'edPctWarning',
+        pct: { Emp: 'edIncEmp', Op: 'edIncOp', Inv: 'edIncInv', Res: 'edIncRes' },
+        amt: { Emp: 'edAmtEmp', Op: 'edAmtOp', Inv: 'edAmtInv', Res: 'edAmtRes' }
+      }
+    };
+    const ALLOCATION_KEYS = ['Emp', 'Op', 'Inv', 'Res'];
+    const roundAllocationPct = value => Math.round((Number(value) || 0) * 1000000) / 1000000;
+    const formatAllocationPct = value => String(roundAllocationPct(value));
+
+    function readAllocation(scope) {
+      const fields = ALLOCATION_FIELDS[scope];
+      const pct = {}, amt = {};
+      ALLOCATION_KEYS.forEach(key => {
+        pct[key] = Number(document.getElementById(fields.pct[key]).value) || 0;
+        amt[key] = Number(document.getElementById(fields.amt[key]).value) || 0;
+      });
+      return { gross: Number(document.getElementById(fields.gross).value) || 0, pct, amt };
+    }
+
+    function writeAllocation(scope, allocation, skipId = '') {
+      const fields = ALLOCATION_FIELDS[scope];
+      ALLOCATION_KEYS.forEach(key => {
+        const pctEl = document.getElementById(fields.pct[key]);
+        const amtEl = document.getElementById(fields.amt[key]);
+        if (pctEl.id !== skipId) pctEl.value = formatAllocationPct(allocation.pct[key]);
+        if (amtEl.id !== skipId) amtEl.value = Math.round(allocation.amt[key]);
+      });
+      const warning = document.getElementById(fields.warning);
+      const negativeKey = ALLOCATION_KEYS.find(key => allocation.amt[key] < 0 || allocation.pct[key] < 0);
+      if (allocation.gross <= 0) {
+        warning.textContent = '⚠️ 請先輸入大於 0 的入帳總薪資。';
+        warning.classList.remove('hidden');
+      } else if (negativeKey) {
+        warning.textContent = '⚠️ 前面填的金額／比例已經超過總薪資，自動校正的水庫會變成負數，請調小一點喔。';
+        warning.classList.remove('hidden');
+      } else {
+        warning.textContent = '';
+        warning.classList.add('hidden');
+      }
+    }
+
+    function balanceAllocation(scope, allocation, balanceKey) {
+      const otherKeys = ALLOCATION_KEYS.filter(key => key !== balanceKey);
+      allocation.amt[balanceKey] = allocation.gross - otherKeys.reduce((sum, key) => sum + allocation.amt[key], 0);
+      allocation.pct[balanceKey] = roundAllocationPct(100 - otherKeys.reduce((sum, key) => sum + allocation.pct[key], 0));
+      return allocation;
+    }
+
+    function onAllocationInput(scope, changedKey, changedType) {
+      const fields = ALLOCATION_FIELDS[scope];
+      const allocation = readAllocation(scope);
+      if (allocation.gross > 0) {
+        if (changedType === 'amt') {
+          allocation.amt[changedKey] = Math.round(allocation.amt[changedKey]);
+          allocation.pct[changedKey] = roundAllocationPct(allocation.amt[changedKey] / allocation.gross * 100);
+        } else {
+          allocation.pct[changedKey] = roundAllocationPct(allocation.pct[changedKey]);
+          allocation.amt[changedKey] = Math.round(allocation.gross * allocation.pct[changedKey] / 100);
+        }
+        balanceAllocation(scope, allocation, changedKey === 'Res' ? 'Inv' : 'Res');
+      }
+      writeAllocation(scope, allocation, changedType === 'amt' ? fields.amt[changedKey] : fields.pct[changedKey]);
+      if (scope === 'main') recalcIncomePreview();
+    }
+
+    function onAllocationGrossInput(scope) {
+      const allocation = readAllocation(scope);
+      if (allocation.gross > 0) {
+        // 改總薪資時，前三個水庫的金額先保持不動（方便固定支出），差額進保留盈餘。
+        ['Emp', 'Op', 'Inv'].forEach(key => {
+          allocation.pct[key] = roundAllocationPct(allocation.amt[key] / allocation.gross * 100);
+        });
+        balanceAllocation(scope, allocation, 'Res');
+      }
+      writeAllocation(scope, allocation);
+      if (scope === 'main') recalcIncomePreview();
+    }
+
+    function getValidatedAllocation(scope) {
+      const allocation = readAllocation(scope);
+      const pctTotal = ALLOCATION_KEYS.reduce((sum, key) => sum + allocation.pct[key], 0);
+      const amtTotal = ALLOCATION_KEYS.reduce((sum, key) => sum + allocation.amt[key], 0);
+      if (allocation.gross <= 0) { alert('請先輸入大於 0 的入帳總薪資喔。'); return null; }
+      if (ALLOCATION_KEYS.some(key => allocation.pct[key] < 0 || allocation.amt[key] < 0)) {
+        alert('有水庫變成負數了，請把前面填的金額／比例調小一點再儲存喔。');
+        return null;
+      }
+      if (Math.abs(pctTotal - 100) > 0.01 || Math.abs(amtTotal - allocation.gross) > 1) {
+        alert('四大水庫目前還沒有校正到 100%，請檢查一下再儲存喔。');
+        return null;
+      }
+      return allocation;
+    }
+
     function recalcIncomePreview() {
-      const gross = Number(document.getElementById('inGrossSalary').value) || 0;
-      const pEmp = Number(document.getElementById('pctEmp').value) || 0;
-      const pOp = Number(document.getElementById('pctOp').value) || 0;
-      const pInv = Number(document.getElementById('pctInv').value) || 0;
-      const pRes = Number(document.getElementById('pctRes').value) || 0;
-
-      document.getElementById('pctWarning').classList.toggle('hidden', (pEmp + pOp + pInv + pRes) === 100);
-      document.getElementById('lblEmpPct').textContent = pEmp;
-
-      const empGross = Math.round(gross * (pEmp / 100));
+      const allocation = readAllocation('main');
+      const gross = allocation.gross;
+      const pEmp = allocation.pct.Emp;
+      const empGross = Math.round(allocation.amt.Emp);
       const deduct = getActiveInstallmentMonthlyDue();
       const empNet = Math.max(0, empGross - deduct);
-      const opAmt = Math.round(gross * (pOp / 100));
-      const invAmt = Math.round(gross * (pInv / 100));
-      const resAmt = Math.round(gross * (pRes / 100)) + deduct;
+      const opAmt = Math.round(allocation.amt.Op);
+      const invAmt = Math.round(allocation.amt.Inv);
+      const resAmt = Math.round(allocation.amt.Res) + deduct;
 
+      document.getElementById('lblEmpPct').textContent = formatAllocationPct(pEmp);
       document.getElementById('prevEmpGross').textContent = `$${empGross.toLocaleString()}`;
       document.getElementById('prevInstallmentDeduct').textContent = `-$${deduct.toLocaleString()}`;
       document.getElementById('prevEmpNetTransfer').textContent = `$${empNet.toLocaleString()}`;
@@ -759,16 +867,30 @@
     }
 
     async function submitIncomeRecord() {
-      const gross = Number(document.getElementById('inGrossSalary').value) || 0;
-      const pEmp = Number(document.getElementById('pctEmp').value) || 0;
-      const pOp = Number(document.getElementById('pctOp').value) || 0;
-      const pInv = Number(document.getElementById('pctInv').value) || 0;
-      const pRes = Number(document.getElementById('pctRes').value) || 0;
+      const allocation = getValidatedAllocation('main');
+      if (!allocation) return;
+      const gross = allocation.gross;
+      const pEmp = allocation.pct.Emp;
+      const pOp = allocation.pct.Op;
+      const pInv = allocation.pct.Inv;
+      const pRes = allocation.pct.Res;
 
-      const empGross = Math.round(gross * (pEmp / 100));
+      const empGross = Math.round(allocation.amt.Emp);
       const deduct = getActiveInstallmentMonthlyDue();
       const empNet = Math.max(0, empGross - deduct);
       const today = new Date().toISOString().slice(0, 10);
+
+      const confirmed = confirm(
+        `入帳前再確認一次喔：\n\n` +
+        `公司入帳總薪資：NT$ ${gross.toLocaleString()}\n` +
+        `員工薪水：${formatAllocationPct(pEmp)}%（$${Math.round(allocation.amt.Emp).toLocaleString()}）\n` +
+        `固定營運：${formatAllocationPct(pOp)}%（$${Math.round(allocation.amt.Op).toLocaleString()}）\n` +
+        `長期投資：${formatAllocationPct(pInv)}%（$${Math.round(allocation.amt.Inv).toLocaleString()}）\n` +
+        `保留盈餘：${formatAllocationPct(pRes)}%（$${Math.round(allocation.amt.Res).toLocaleString()}）\n` +
+        `員工實領匯款：NT$ ${empNet.toLocaleString()}\n\n` +
+        `確定要記錄這一筆嗎？`
+      );
+      if (!confirmed) return;
 
       // 推進所有進行中的無息分期
       appState.cashFlows.forEach(item => {
@@ -814,6 +936,15 @@
       document.getElementById('edIncOp').value = log['營運比例%'];
       document.getElementById('edIncInv').value = log['投資比例%'];
       document.getElementById('edIncRes').value = log['保留盈餘%'];
+      const editGross = Number(log.入帳總薪資) || 0;
+      const editAmtEmp = Math.round(editGross * (Number(log['員工比例%']) || 0) / 100);
+      const editAmtOp = Math.round(editGross * (Number(log['營運比例%']) || 0) / 100);
+      const editAmtInv = Math.round(editGross * (Number(log['投資比例%']) || 0) / 100);
+      document.getElementById('edAmtEmp').value = editAmtEmp;
+      document.getElementById('edAmtOp').value = editAmtOp;
+      document.getElementById('edAmtInv').value = editAmtInv;
+      document.getElementById('edAmtRes').value = editGross - editAmtEmp - editAmtOp - editAmtInv;
+      document.getElementById('edPctWarning').classList.add('hidden');
       document.getElementById('edIncDeduct').value = log.本期分期內扣 || 0;
       document.getElementById('edIncNote').value = log.備註 || '';
       toggleModal('editIncomeModal');
@@ -823,18 +954,20 @@
       const id = document.getElementById('editIncId').value;
       const log = appState.incomeLogs.find(l => l.編號 === id);
       if (!log) return;
-      const gross = Number(document.getElementById('edIncGross').value) || 0;
-      const pEmp = Number(document.getElementById('edIncEmp').value) || 0;
+      const allocation = getValidatedAllocation('edit');
+      if (!allocation) return;
+      const gross = allocation.gross;
+      const pEmp = allocation.pct.Emp;
       const deduct = Number(document.getElementById('edIncDeduct').value) || 0;
       log.日期 = document.getElementById('edIncDate').value;
       log.月份 = log.日期.slice(0, 7);
       log.入帳總薪資 = gross;
       log['員工比例%'] = pEmp;
-      log['營運比例%'] = Number(document.getElementById('edIncOp').value) || 0;
-      log['投資比例%'] = Number(document.getElementById('edIncInv').value) || 0;
-      log['保留盈餘%'] = Number(document.getElementById('edIncRes').value) || 0;
+      log['營運比例%'] = allocation.pct.Op;
+      log['投資比例%'] = allocation.pct.Inv;
+      log['保留盈餘%'] = allocation.pct.Res;
       log.本期分期內扣 = deduct;
-      log.員工實領匯款額 = Math.max(0, Math.round(gross * (pEmp / 100)) - deduct);
+      log.員工實領匯款額 = Math.max(0, Math.round(allocation.amt.Emp) - deduct);
       log.備註 = document.getElementById('edIncNote').value;
       toggleModal('editIncomeModal');
       saveLocal();
@@ -1114,17 +1247,35 @@
     }
 
     // ==================== 年度報酬率 ====================
+    function openAnnualReturnModal(editIdx = '') {
+      document.getElementById('editReturnIdx').value = editIdx;
+      const isEdit = editIdx !== '' && appState.annualReturns[Number(editIdx)];
+      document.getElementById('annualReturnModalTitle').textContent = isEdit ? '✏️ 編輯年度真實報酬率' : '✨ 計算年度真實報酬率';
+      const record = isEdit ? appState.annualReturns[Number(editIdx)] : null;
+      document.getElementById('yrLabel').value = record ? record.年度 : new Date().getFullYear();
+      document.getElementById('yrStart').value = record ? record.年初總資產 : '';
+      document.getElementById('yrNetIn').value = record ? record.年度淨投入本金 : '';
+      document.getElementById('yrEnd').value = record ? record.年底總資產 : '';
+      toggleModal('addReturnModal');
+    }
+
     async function submitAnnualReturn() {
       const year = document.getElementById('yrLabel').value.trim();
       const startA = Number(document.getElementById('yrStart').value) || 0;
       const netIn = Number(document.getElementById('yrNetIn').value) || 0;
       const endA = Number(document.getElementById('yrEnd').value) || 0;
+      if (!year) { alert('請先填結算年度喔。'); return; }
       const denom = startA + (netIn / 2);
       const rate = denom > 0 ? (((endA - startA - netIn) / denom) * 100).toFixed(2) + '%' : '0.00%';
-
-      appState.annualReturns.unshift({
+      const record = {
         年度: year, 年初總資產: startA, 年度淨投入本金: netIn, 年底總資產: endA, '年度真實報酬率%': rate
-      });
+      };
+      const editIdx = document.getElementById('editReturnIdx').value;
+      if (editIdx !== '' && appState.annualReturns[Number(editIdx)]) {
+        appState.annualReturns[Number(editIdx)] = record;
+      } else {
+        appState.annualReturns.unshift(record);
+      }
       toggleModal('addReturnModal');
       saveLocal();
       await pushAllToCloud(false);
@@ -1237,6 +1388,7 @@
           </div>
           <div class="flex items-center gap-2">
             <span class="font-extrabold text-base text-emerald-700">${r['年度真實報酬率%']}</span>
+            <button onclick="openAnnualReturnModal(${idx})" class="text-gray-400 hover:text-rose-600">✏️</button>
             <button onclick="deleteAnnualReturn(${idx})" class="text-gray-400 hover:text-red-500">🗑️</button>
           </div>
         </div>
