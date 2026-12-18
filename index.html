@@ -3,33 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Yumini-Corp. 羽伶迷你控股 v3.0</title>
+  <title>Yumini-Corp. 羽伶迷你控股 v3.1</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ink: #243447;
+      --ink-soft: #47617d;
+      --muted: #7b8da1;
+      --line: #d9e2ec;
+      --surface: #ffffff;
+      --surface-soft: #f2f6fa;
+      --accent: #496b8a;
+      --accent-dark: #3b5a76;
+      --accent-soft: #e3edf5;
+      --positive: #477a6d;
+    }
+    * { -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Noto Sans TC', sans-serif;
-      background: linear-gradient(135deg, #fff5f7 0%, #fff0f5 50%, #fdf6ec 100%);
-      color: #4a353b;
+      font-family: Inter, 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #edf1f5;
+      color: var(--ink);
       min-height: 100vh;
+      letter-spacing: .01em;
+    }
+    header {
+      background: rgba(248, 250, 252, .94) !important;
+      border-color: var(--line) !important;
+      backdrop-filter: blur(14px);
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(244, 182, 194, 0.45);
-      box-shadow: 0 10px 30px -10px rgba(219, 112, 147, 0.15);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 3px rgba(36, 52, 71, .05);
     }
     .btn-love {
-      background: linear-gradient(135deg, #f472b6 0%, #fb7185 100%);
-      color: white;
-      transition: all 0.2s ease;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: none !important;
+      transition: background .18s ease, transform .18s ease;
     }
-    .btn-love:active { transform: scale(0.97); }
+    .btn-love:hover { background: var(--accent-dark); }
+    .btn-love:active { transform: scale(.985); }
     .tab-active {
-      background: linear-gradient(135deg, #f472b6 0%, #fb7185 100%);
-      color: white;
-      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.35);
+      background: var(--accent) !important;
+      color: #fff !important;
+      box-shadow: none !important;
     }
+    #honeymoonProgressBar { background: #7192b2 !important; }
+    input, select, textarea {
+      background: #fff;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #8fb0cc !important;
+      box-shadow: 0 0 0 3px rgba(73, 107, 138, .14);
+    }
+    button { transition: background .18s ease, color .18s ease, transform .18s ease; }
+
+    /* Blue-gray remap for the existing utility classes (including JS-rendered rows) */
+    .text-rose-900, .text-rose-800 { color: var(--ink) !important; }
+    .text-rose-700, .text-rose-600, .text-pink-700, .text-pink-600 { color: var(--ink-soft) !important; }
+    .text-rose-500, .text-rose-400 { color: var(--muted) !important; }
+    .text-amber-900, .text-amber-800, .text-amber-700, .text-amber-600 { color: #68798c !important; }
+    .text-emerald-800, .text-emerald-700 { color: var(--positive) !important; }
+    .bg-rose-50, .bg-pink-50, .bg-amber-50, .bg-emerald-50 { background-color: var(--surface-soft) !important; }
+    .bg-rose-100, .bg-pink-100, .bg-amber-100, .bg-emerald-100 { background-color: var(--accent-soft) !important; }
+    .bg-pink-200 { background-color: #cfdfec !important; }
+    .border-pink-100, .border-pink-200, .border-rose-200,
+    .border-amber-200, .border-amber-300, .border-emerald-100, .border-emerald-200 {
+      border-color: var(--line) !important;
+    }
+    .ring-pink-300 { --tw-ring-color: rgba(73, 107, 138, .25) !important; }
+
+    /* Allocation rows: one reservoir per line, % and amount side by side */
+    .allocation-table { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+    .allocation-head, .allocation-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px 118px;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+    }
+    .allocation-head {
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+    }
+    .allocation-head span:nth-child(2), .allocation-head span:nth-child(3) { text-align: right; }
+    .allocation-row { border-top: 1px solid #e6edf3; }
+    .allocation-row:first-of-type { border-top: 0; }
+    .allocation-row.reserve { background: #f4f8f7; }
+    .allocation-name { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .allocation-name small { display: block; font-size: 10px; font-weight: 500; color: var(--muted); }
+    .allocation-input { position: relative; }
+    .allocation-input input {
+      width: 100%;
+      padding: 8px 22px 8px 8px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .allocation-input span {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    @media (max-width: 420px) {
+      .allocation-head, .allocation-row { grid-template-columns: minmax(0, 1fr) 74px 104px; gap: 6px; padding: 9px 10px; }
+      .allocation-input input { font-size: 13px; padding-right: 19px; }
+    }
+
+    nav .grid { background: #dde6ef !important; border-color: transparent !important; }
+    nav button { color: var(--ink-soft); }
+    h1, h2, h3 { letter-spacing: .01em; }
+    main .glass-card, section .glass-card { border-radius: 18px; }
+    #heroTotalWealth { font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="pb-24">
@@ -39,15 +138,15 @@
     <div class="max-w-2xl mx-auto flex items-center justify-between">
       <div>
         <div class="flex items-center gap-1.5">
-          <span class="text-xl">✨</span>
+
           <h1 class="font-bold text-base sm:text-lg text-rose-800 tracking-wide">羽伶迷你控股</h1>
-          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v3.0</span>
+          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v3.1</span>
         </div>
         <p class="text-[11px] text-rose-400">Yumini-Corp. 一人財富自由控股</p>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="syncFromCloud()" id="syncBtn" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-full border border-rose-200 font-medium">
-          🔄 拉取雲端
+          拉取雲端
         </button>
         <button onclick="toggleModal('settingsModal')" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-700 px-2.5 py-1.5 rounded-full border border-amber-200">
           ⚙️
@@ -61,12 +160,12 @@
     <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
       <div class="flex justify-between items-end mb-2">
         <div>
-          <span class="text-xs font-medium text-rose-400">💕 50歲財富自由 ＆ 種田總儲備</span>
+          <span class="text-xs font-medium text-rose-400">50歲財富自由 ＆ 種田總儲備</span>
           <div class="text-2xl font-bold text-rose-900 mt-0.5" id="heroTotalWealth">NT$ 0</div>
         </div>
         <div class="text-right">
           <span class="text-[11px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
-            只看股數不焦慮波動 ✨
+            只看股數，不焦慮波動
           </span>
         </div>
       </div>
@@ -84,13 +183,13 @@
   <nav class="max-w-2xl mx-auto px-4 mt-4">
     <div class="grid grid-cols-3 gap-2 bg-white/70 p-1.5 rounded-2xl border border-pink-100">
       <button onclick="switchTab('income')" id="tab-income" class="tab-active py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition">
-        📊 損益表
+        損益表
       </button>
       <button onclick="switchTab('balance')" id="tab-balance" class="text-rose-500 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition">
-        💎 資產負債表
+        資產負債表
       </button>
       <button onclick="switchTab('cashflow')" id="tab-cashflow" class="text-rose-500 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition">
-        🌊 現金流量表
+        現金流量表
       </button>
     </div>
   </nav>
@@ -102,7 +201,7 @@
       <!-- 月薪水庫分配 -->
       <div class="glass-card rounded-2xl p-5">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="font-bold text-rose-900 text-base">💌 本月薪資入帳與水庫自動分配</h2>
+          <h2 class="font-bold text-rose-900 text-base">本月薪資入帳與水庫分配</h2>
           <span class="text-xs text-rose-400" id="currentMonthLabel">2026-11</span>
         </div>
 
@@ -114,26 +213,27 @@
           </div>
 
           <p class="text-[11px] text-rose-400">每個水庫都可以填 % 或金額，另一個會自動換算；差額自動補到保留盈餘，總和固定校正為 100%。</p>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
-            <div class="bg-white/70 rounded-xl border border-pink-100 p-2 space-y-1.5">
-              <label class="block text-[11px] font-bold text-rose-600">員工薪水</label>
-              <div class="flex items-center gap-1"><input type="number" id="pctEmp" value="20" min="0" step="0.01" oninput="onAllocationInput('main','Emp','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
-              <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="amtEmp" value="20000" min="0" step="1" oninput="onAllocationInput('main','Emp','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /></div>
+          <div class="allocation-table">
+            <div class="allocation-head"><span>水庫</span><span>比例</span><span>金額</span></div>
+            <div class="allocation-row">
+              <div class="allocation-name">員工薪水</div>
+              <div class="allocation-input"><input type="number" id="pctEmp" value="20" min="0" step="0.01" oninput="onAllocationInput('main','Emp','pct')" /><span>%</span></div>
+              <div class="allocation-input"><input type="number" id="amtEmp" value="20000" min="0" step="1" oninput="onAllocationInput('main','Emp','amt')" /><span>$</span></div>
             </div>
-            <div class="bg-white/70 rounded-xl border border-pink-100 p-2 space-y-1.5">
-              <label class="block text-[11px] font-bold text-rose-600">固定營運</label>
-              <div class="flex items-center gap-1"><input type="number" id="pctOp" value="35" min="0" step="0.01" oninput="onAllocationInput('main','Op','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
-              <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="amtOp" value="35000" min="0" step="1" oninput="onAllocationInput('main','Op','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /></div>
+            <div class="allocation-row">
+              <div class="allocation-name">固定營運</div>
+              <div class="allocation-input"><input type="number" id="pctOp" value="35" min="0" step="0.01" oninput="onAllocationInput('main','Op','pct')" /><span>%</span></div>
+              <div class="allocation-input"><input type="number" id="amtOp" value="35000" min="0" step="1" oninput="onAllocationInput('main','Op','amt')" /><span>$</span></div>
             </div>
-            <div class="bg-white/70 rounded-xl border border-pink-100 p-2 space-y-1.5">
-              <label class="block text-[11px] font-bold text-rose-600">長期投資</label>
-              <div class="flex items-center gap-1"><input type="number" id="pctInv" value="35" min="0" step="0.01" oninput="onAllocationInput('main','Inv','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
-              <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="amtInv" value="35000" min="0" step="1" oninput="onAllocationInput('main','Inv','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center font-bold text-rose-800 text-sm" /></div>
+            <div class="allocation-row">
+              <div class="allocation-name">長期投資</div>
+              <div class="allocation-input"><input type="number" id="pctInv" value="35" min="0" step="0.01" oninput="onAllocationInput('main','Inv','pct')" /><span>%</span></div>
+              <div class="allocation-input"><input type="number" id="amtInv" value="35000" min="0" step="1" oninput="onAllocationInput('main','Inv','amt')" /><span>$</span></div>
             </div>
-            <div class="bg-emerald-50/80 rounded-xl border border-emerald-100 p-2 space-y-1.5">
-              <label class="block text-[11px] font-bold text-emerald-700">保留盈餘（自動校正）</label>
-              <div class="flex items-center gap-1"><input type="number" id="pctRes" value="10" min="0" step="0.01" oninput="onAllocationInput('main','Res','pct')" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 text-center font-bold text-emerald-800 text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
-              <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="amtRes" value="10000" min="0" step="1" oninput="onAllocationInput('main','Res','amt')" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 text-center font-bold text-emerald-800 text-sm" /></div>
+            <div class="allocation-row reserve">
+              <div class="allocation-name">保留盈餘<small>差額自動校正</small></div>
+              <div class="allocation-input"><input type="number" id="pctRes" value="10" min="0" step="0.01" oninput="onAllocationInput('main','Res','pct')" /><span>%</span></div>
+              <div class="allocation-input"><input type="number" id="amtRes" value="10000" min="0" step="1" oninput="onAllocationInput('main','Res','amt')" /><span>$</span></div>
             </div>
           </div>
           <p id="pctWarning" class="text-xs text-red-500 hidden"></p>
@@ -141,7 +241,7 @@
 
         <div class="mt-4 bg-rose-50/80 rounded-xl p-3.5 border border-pink-200 space-y-2 text-xs">
           <div class="flex justify-between">
-            <span class="text-rose-600">一、員工「羽伶」應得月薪 (<span id="lblEmpPct">20</span>%)</span>
+            <span class="text-rose-600">員工「羽伶」應得月薪 (<span id="lblEmpPct">20</span>%)</span>
             <span class="font-bold text-rose-900" id="prevEmpGross">$20,000</span>
           </div>
           <div class="flex justify-between text-amber-700 bg-amber-50 px-2 py-1 rounded-lg border border-amber-200">
@@ -149,7 +249,7 @@
             <span class="font-bold" id="prevInstallmentDeduct">-$0</span>
           </div>
           <div class="flex justify-between items-center pt-1 border-t border-pink-200">
-            <span class="font-bold text-rose-800 text-sm">👉 本月實際匯款給員工金額：</span>
+            <span class="font-bold text-rose-800 text-sm">本月實際匯款給員工</span>
             <span class="font-extrabold text-lg text-pink-600" id="prevEmpNetTransfer">$20,000</span>
           </div>
           <div class="grid grid-cols-3 gap-2 pt-2 border-t border-pink-100 text-center">
@@ -169,7 +269,7 @@
         </div>
 
         <button onclick="submitIncomeRecord()" class="btn-love w-full mt-4 py-3 rounded-xl font-bold text-sm shadow-md">
-          💖 確認本月入帳並自動撥補四大水庫
+          確認本月入帳並撥補四大水庫
         </button>
       </div>
 
@@ -177,7 +277,7 @@
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-2">
           <div>
-            <h3 class="font-bold text-rose-900 text-sm">💰 公司額外收入（股票配息／業外進帳）</h3>
+            <h3 class="font-bold text-rose-900 text-sm">公司額外收入（股票配息／業外進帳）</h3>
             <p class="text-[11px] text-rose-400">配息或獎金可直接注入投資水庫滾雪球，或存入保留盈餘</p>
           </div>
           <button onclick="openExtraIncomeModal()" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl font-bold">
@@ -189,7 +289,7 @@
 
       <!-- 歷月損益明細 -->
       <div class="glass-card rounded-2xl p-4">
-        <h3 class="font-bold text-rose-900 text-sm mb-2">📜 歷月損益與員工實領匯款明細</h3>
+        <h3 class="font-bold text-rose-900 text-sm mb-2">歷月損益與員工實領匯款明細</h3>
         <div id="incomeHistoryList" class="space-y-2 text-xs"></div>
       </div>
     </div>
@@ -213,7 +313,7 @@
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 class="font-bold text-rose-900 text-base">📈 股票／ETF 財富庫存</h2>
+            <h2 class="font-bold text-rose-900 text-base">股票／ETF 財富庫存</h2>
             <p class="text-[11px] text-rose-400">同標的自動合併累計，點擊卡片可展開最近 5 筆明細</p>
           </div>
           <button onclick="openAssetModal('股票/ETF')" class="btn-love text-xs px-3 py-1.5 rounded-xl font-bold">
@@ -227,7 +327,7 @@
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 class="font-bold text-rose-900 text-base">🌱 定期定額基金庫存</h2>
+            <h2 class="font-bold text-rose-900 text-base">定期定額基金庫存</h2>
             <p class="text-[11px] text-rose-400">累積型基金獨立追蹤，點擊卡片可查看最近 5 筆申購</p>
           </div>
           <button onclick="openAssetModal('定期定額基金')" class="text-xs bg-pink-100 hover:bg-pink-200 text-rose-800 px-3 py-1.5 rounded-xl font-bold">
@@ -241,7 +341,7 @@
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-2">
           <div>
-            <h2 class="font-bold text-rose-900 text-base">✨ 年度資產報酬率檢視表</h2>
+            <h2 class="font-bold text-rose-900 text-base">年度資產報酬率檢視表</h2>
             <p class="text-[11px] text-rose-400">每年底結算一次，確認複利雪球有認真長大</p>
           </div>
           <button onclick="openAnnualReturnModal()" class="text-xs bg-amber-100 text-amber-800 px-3 py-1.5 rounded-xl font-bold">
@@ -253,7 +353,7 @@
 
       <!-- 內部應收帳款（無息分期未扣餘額） -->
       <div class="glass-card rounded-2xl p-4 border-amber-200">
-        <h3 class="font-bold text-amber-900 text-sm mb-2">🧾 內部應收帳款（員工無息分期未扣餘額）</h3>
+        <h3 class="font-bold text-amber-900 text-sm mb-2">內部應收帳款（員工無息分期未扣餘額）</h3>
         <div id="bsLiabilityList" class="space-y-2 text-xs"></div>
       </div>
     </div>
@@ -263,7 +363,7 @@
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h2 class="font-bold text-rose-900 text-base">🌊 水庫現金流出 ＆ 員工無息分期申請</h2>
+            <h2 class="font-bold text-rose-900 text-base">水庫現金流出 ＆ 員工無息分期申請</h2>
             <p class="text-[11px] text-rose-400">公司先刷卡賺回饋，員工未來每月薪水自動無息內扣</p>
           </div>
           <button onclick="openCashFlowModal()" class="btn-love text-xs px-3 py-1.5 rounded-xl font-bold">
@@ -394,26 +494,27 @@
         </div>
       </div>
       <p class="text-[11px] text-rose-400">% 和金額都可以填，另一個會自動換算；差額自動補到保留盈餘，總和固定校正為 100%。</p>
-      <div class="grid grid-cols-2 gap-2">
-        <div class="bg-rose-50/60 rounded-xl border border-pink-100 p-2 space-y-1.5">
-          <label class="block text-[11px] font-bold text-gray-600">員工薪水</label>
-          <div class="flex items-center gap-1"><input type="number" id="edIncEmp" min="0" step="0.01" oninput="onAllocationInput('edit','Emp','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
-          <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="edAmtEmp" min="0" step="1" oninput="onAllocationInput('edit','Emp','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /></div>
+          <div class="allocation-table">
+        <div class="allocation-head"><span>水庫</span><span>比例</span><span>金額</span></div>
+        <div class="allocation-row">
+          <div class="allocation-name">員工薪水</div>
+          <div class="allocation-input"><input type="number" id="edIncEmp" min="0" step="0.01" oninput="onAllocationInput('edit','Emp','pct')" /><span>%</span></div>
+          <div class="allocation-input"><input type="number" id="edAmtEmp" min="0" step="1" oninput="onAllocationInput('edit','Emp','amt')" /><span>$</span></div>
         </div>
-        <div class="bg-rose-50/60 rounded-xl border border-pink-100 p-2 space-y-1.5">
-          <label class="block text-[11px] font-bold text-gray-600">固定營運</label>
-          <div class="flex items-center gap-1"><input type="number" id="edIncOp" min="0" step="0.01" oninput="onAllocationInput('edit','Op','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
-          <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="edAmtOp" min="0" step="1" oninput="onAllocationInput('edit','Op','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /></div>
+        <div class="allocation-row">
+          <div class="allocation-name">固定營運</div>
+          <div class="allocation-input"><input type="number" id="edIncOp" min="0" step="0.01" oninput="onAllocationInput('edit','Op','pct')" /><span>%</span></div>
+          <div class="allocation-input"><input type="number" id="edAmtOp" min="0" step="1" oninput="onAllocationInput('edit','Op','amt')" /><span>$</span></div>
         </div>
-        <div class="bg-rose-50/60 rounded-xl border border-pink-100 p-2 space-y-1.5">
-          <label class="block text-[11px] font-bold text-gray-600">長期投資</label>
-          <div class="flex items-center gap-1"><input type="number" id="edIncInv" min="0" step="0.01" oninput="onAllocationInput('edit','Inv','pct')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
-          <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="edAmtInv" min="0" step="1" oninput="onAllocationInput('edit','Inv','amt')" class="w-full px-2 py-1.5 rounded-lg border border-pink-200 text-center text-sm" /></div>
+        <div class="allocation-row">
+          <div class="allocation-name">長期投資</div>
+          <div class="allocation-input"><input type="number" id="edIncInv" min="0" step="0.01" oninput="onAllocationInput('edit','Inv','pct')" /><span>%</span></div>
+          <div class="allocation-input"><input type="number" id="edAmtInv" min="0" step="1" oninput="onAllocationInput('edit','Inv','amt')" /><span>$</span></div>
         </div>
-        <div class="bg-emerald-50/80 rounded-xl border border-emerald-100 p-2 space-y-1.5">
-          <label class="block text-[11px] font-bold text-emerald-700">保留盈餘（自動校正）</label>
-          <div class="flex items-center gap-1"><input type="number" id="edIncRes" min="0" step="0.01" oninput="onAllocationInput('edit','Res','pct')" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 text-center text-sm" /><span class="text-[11px] text-gray-400">%</span></div>
-          <div class="flex items-center gap-1"><span class="text-[11px] text-gray-400">$</span><input type="number" id="edAmtRes" min="0" step="1" oninput="onAllocationInput('edit','Res','amt')" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 text-center text-sm" /></div>
+        <div class="allocation-row reserve">
+          <div class="allocation-name">保留盈餘<small>差額自動校正</small></div>
+          <div class="allocation-input"><input type="number" id="edIncRes" min="0" step="0.01" oninput="onAllocationInput('edit','Res','pct')" /><span>%</span></div>
+          <div class="allocation-input"><input type="number" id="edAmtRes" min="0" step="1" oninput="onAllocationInput('edit','Res','amt')" /><span>$</span></div>
         </div>
       </div>
       <p id="edPctWarning" class="text-xs text-red-500 hidden"></p>
@@ -659,11 +760,11 @@
           appState = { ...DEFAULT_STATE, ...json.data };
           saveLocal();
           btn.textContent = '✅ 已同步';
-          setTimeout(() => btn.textContent = '🔄 拉取雲端', 1500);
+          setTimeout(() => btn.textContent = '拉取雲端', 1500);
         }
       } catch (e) {
         alert('拉取失敗，請檢查網路或網址權限設定。');
-        btn.textContent = '🔄 拉取雲端';
+        btn.textContent = '拉取雲端';
       }
     }
 
