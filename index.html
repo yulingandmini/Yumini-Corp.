@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Yumini-Corp. 羽伶迷你控股 v3.5</title>
+  <title>Yumini-Corp. 羽伶迷你控股 v4.0</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
@@ -151,7 +151,7 @@
         <div class="flex items-center gap-1.5">
 
           <h1 class="font-bold text-base sm:text-lg text-rose-800 tracking-wide">羽伶迷你控股</h1>
-          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v3.5</span>
+          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v4.0</span>
         </div>
         <p class="text-[11px] text-rose-400">Yumini-Corp. 一人財富自由控股</p>
       </div>
@@ -171,12 +171,12 @@
     <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
       <div class="flex justify-between items-end mb-2">
         <div>
-          <span class="text-xs font-medium text-rose-400">50歲財富自由 ＆ 種田總儲備</span>
+          <span class="text-xs font-medium text-rose-400">總裁儀表板・160 萬目標進度</span>
           <div class="text-2xl font-bold text-rose-900 mt-0.5" id="heroTotalWealth">NT$ 0</div>
         </div>
         <div class="text-right">
           <span class="text-[11px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
-            只看股數，不焦慮波動
+            財務部長 Mumu 值班中
           </span>
         </div>
       </div>
@@ -187,6 +187,13 @@
         <span>累計投資投入(含手續費)：<strong id="heroInvestedCost" class="text-rose-700">$0</strong></span>
         <span>公司現金水庫：<strong id="heroCashReserve" class="text-rose-700">$0</strong></span>
       </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-center">
+        <div class="bg-white rounded-xl p-2.5 border border-pink-100"><div class="text-[10px] text-gray-400">距離 160 萬</div><div class="font-bold text-rose-900 text-sm" id="dashGoalRemaining">$0</div></div>
+        <div class="bg-white rounded-xl p-2.5 border border-pink-100"><div class="text-[10px] text-gray-400">本月儲蓄率</div><div class="font-bold text-rose-900 text-sm" id="dashSavingsRate">0%</div></div>
+        <div class="bg-white rounded-xl p-2.5 border border-pink-100"><div class="text-[10px] text-gray-400">保留盈餘支應月數</div><div class="font-bold text-rose-900 text-sm" id="dashRunway">0 個月</div></div>
+        <div class="bg-white rounded-xl p-2.5 border border-pink-100"><div class="text-[10px] text-gray-400">員工本月實領</div><div class="font-bold text-rose-900 text-sm" id="dashEmpNet">$0</div></div>
+      </div>
+      <p class="text-xs text-rose-600 bg-rose-50 rounded-xl px-3 py-2 mt-3" id="financeMinisterComment">財務部長報告準備中…</p>
     </div>
   </section>
 
@@ -219,7 +226,7 @@
         <div class="space-y-3">
           <div>
             <label class="block text-xs font-medium text-rose-700 mb-1">本月公司入帳總薪資 (NT$)</label>
-            <input type="number" id="inGrossSalary" value="100000" min="0" oninput="onAllocationGrossInput('main')"
+            <input type="number" id="inGrossSalary" value="105000" min="0" oninput="onAllocationGrossInput('main')"
               class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-lg font-bold text-rose-900 focus:outline-none focus:ring-2 focus:ring-pink-300" />
           </div>
 
@@ -228,23 +235,23 @@
             <div class="allocation-head"><span>水庫</span><span>比例</span><span>金額</span></div>
             <div class="allocation-row">
               <div class="allocation-name">員工薪水</div>
-              <div class="allocation-input"><input type="number" id="pctEmp" value="20" min="0" step="0.01" oninput="onAllocationInput('main','Emp','pct')" /><span>%</span></div>
-              <div class="allocation-input"><input type="number" id="amtEmp" value="20000" min="0" step="1" oninput="onAllocationInput('main','Emp','amt')" /><span>$</span></div>
+              <div class="allocation-input"><input type="number" id="pctEmp" value="13.809524" min="0" step="0.01" oninput="onAllocationInput('main','Emp','pct')" /><span>%</span></div>
+              <div class="allocation-input"><input type="number" id="amtEmp" value="14500" min="0" step="1" oninput="onAllocationInput('main','Emp','amt')" /><span>$</span></div>
             </div>
             <div class="allocation-row">
               <button type="button" class="allocation-name fixed-detail-btn" onclick="openFixedExpenses('main')">固定營運<small id="fixedOpSummaryMain">點我看明細 ›</small></button>
-              <div class="allocation-input"><input type="number" id="pctOp" value="35" min="0" step="0.01" oninput="onAllocationInput('main','Op','pct')" /><span>%</span></div>
-              <div class="allocation-input"><input type="number" id="amtOp" value="35000" min="0" step="1" oninput="onAllocationInput('main','Op','amt')" /><span>$</span></div>
+              <div class="allocation-input"><input type="number" id="pctOp" value="29.047619" min="0" step="0.01" oninput="onAllocationInput('main','Op','pct')" /><span>%</span></div>
+              <div class="allocation-input"><input type="number" id="amtOp" value="30500" min="0" step="1" oninput="onAllocationInput('main','Op','amt')" /><span>$</span></div>
             </div>
             <div class="allocation-row">
               <button type="button" class="allocation-name fixed-detail-btn" onclick="openInvestmentDetails('main')">長期投資<small id="invSummaryMain">點我看明細 ›</small></button>
-              <div class="allocation-input"><input type="number" id="pctInv" value="35" min="0" step="0.01" oninput="onAllocationInput('main','Inv','pct')" /><span>%</span></div>
-              <div class="allocation-input"><input type="number" id="amtInv" value="35000" min="0" step="1" oninput="onAllocationInput('main','Inv','amt')" /><span>$</span></div>
+              <div class="allocation-input"><input type="number" id="pctInv" value="57.142857" min="0" step="0.01" oninput="onAllocationInput('main','Inv','pct')" /><span>%</span></div>
+              <div class="allocation-input"><input type="number" id="amtInv" value="60000" min="0" step="1" oninput="onAllocationInput('main','Inv','amt')" /><span>$</span></div>
             </div>
             <div class="allocation-row reserve">
               <div class="allocation-name">保留盈餘<small>差額自動校正</small></div>
-              <div class="allocation-input"><input type="number" id="pctRes" value="10" min="0" step="0.01" oninput="onAllocationInput('main','Res','pct')" /><span>%</span></div>
-              <div class="allocation-input"><input type="number" id="amtRes" value="10000" min="0" step="1" oninput="onAllocationInput('main','Res','amt')" /><span>$</span></div>
+              <div class="allocation-input"><input type="number" id="pctRes" value="0" min="0" step="0.01" oninput="onAllocationInput('main','Res','pct')" /><span>%</span></div>
+              <div class="allocation-input"><input type="number" id="amtRes" value="0" min="0" step="1" oninput="onAllocationInput('main','Res','amt')" /><span>$</span></div>
             </div>
           </div>
           <p id="pctWarning" class="text-xs text-red-500 hidden"></p>
@@ -280,8 +287,14 @@
         </div>
 
         <button onclick="submitIncomeRecord()" class="btn-love w-full mt-4 py-3 rounded-xl font-bold text-sm shadow-md">
-          確認本月入帳並撥補四大水庫
+          一鍵完成本月結帳並撥補四大水庫
         </button>
+      </div>
+
+      <!-- 財務部長每月迷你財報 -->
+      <div class="glass-card rounded-2xl p-4">
+        <h3 class="font-bold text-rose-900 text-sm mb-2">財務部長每月迷你財報</h3>
+        <div id="monthlyReport" class="text-xs text-rose-600 leading-relaxed">完成本月結帳後，財務部長會在這裡向總裁報告。</div>
       </div>
 
       <!-- 公司額外收入（股息／業外進帳） -->
@@ -1048,6 +1061,9 @@
       localStorage.setItem(FIXED_EXPENSES_KEY, JSON.stringify(fixedExpenses));
       updateFixedExpenseSummaries();
     updateInvestmentDetailSummaries();
+    document.getElementById('amtOp').value = fixedExpensesTotal();
+    document.getElementById('amtInv').value = investmentDetailsTotal();
+    onAllocationInput('main', 'Inv', 'amt');
     }
     function updateFixedExpenseSummaries() {
       const label = `明細合計 $${fixedExpensesTotal().toLocaleString()} ›`;
@@ -1655,8 +1671,27 @@
       document.getElementById('bsInvestCashBalance').textContent = `$${investCashLeft.toLocaleString()}`;
       document.getElementById('bsReserveCashBalance').textContent = `$${reserveCashLeft.toLocaleString()}`;
 
-      const pct = Math.min(100, Math.max(5, Math.round((totalWealth / 1000000) * 100)));
+      const GOAL_AMOUNT = 1600000;
+      const pct = Math.min(100, Math.max(2, Math.round((totalWealth / GOAL_AMOUNT) * 100)));
       document.getElementById('honeymoonProgressBar').style.width = pct + '%';
+      const allocationNow = readAllocation('main');
+      const savingsRate = allocationNow.gross > 0 ? (allocationNow.amt.Inv + allocationNow.amt.Res) / allocationNow.gross * 100 : 0;
+      const fixedTotal = fixedExpensesTotal();
+      const runway = fixedTotal > 0 ? Math.max(0, reserveCashLeft) / fixedTotal : 0;
+      const empNetNow = Math.max(0, Math.round(allocationNow.amt.Emp) - getActiveInstallmentMonthlyDue());
+      document.getElementById('dashGoalRemaining').textContent = totalWealth >= GOAL_AMOUNT ? '已達標' : `$${(GOAL_AMOUNT - totalWealth).toLocaleString()}`;
+      document.getElementById('dashSavingsRate').textContent = `${savingsRate.toFixed(1)}%`;
+      document.getElementById('dashRunway').textContent = `${runway.toFixed(1)} 個月`;
+      document.getElementById('dashEmpNet').textContent = `$${empNetNow.toLocaleString()}`;
+      document.getElementById('financeMinisterComment').textContent = savingsRate >= 55
+        ? `財務部長評語：本月儲蓄率 ${savingsRate.toFixed(1)}%，紀律很好，但總裁也要留享受預算，買地毯和沙發不用有罪惡感。`
+        : savingsRate >= 35
+          ? `財務部長評語：本月儲蓄率 ${savingsRate.toFixed(1)}%，節奏健康，照這樣走，160 萬會慢慢靠近。`
+          : `財務部長評語：本月儲蓄率 ${savingsRate.toFixed(1)}%，先顧生活沒關係，之後薪水成長再把投資加回來。`;
+      const latestLog = (appState.incomeLogs || [])[0];
+      document.getElementById('monthlyReport').innerHTML = latestLog
+        ? `${displayMonth(latestLog.月份 || latestLog.日期)} 公司入帳 <strong>$${Number(latestLog.入帳總薪資).toLocaleString()}</strong>，員工實領 <strong>$${Number(latestLog.員工實領匯款額).toLocaleString()}</strong>；目前總儲備 <strong>$${totalWealth.toLocaleString()}</strong>，距離 160 萬還差 <strong>$${Math.max(0, GOAL_AMOUNT - totalWealth).toLocaleString()}</strong>。保留盈餘可支應固定支出約 <strong>${runway.toFixed(1)} 個月</strong>。`
+        : '完成本月結帳後，財務部長會在這裡向總裁報告。';
 
       // 2. 渲染額外收入列表
       document.getElementById('extraIncomeList').innerHTML = (appState.extraIncomes || []).length
