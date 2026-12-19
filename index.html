@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Yumini-Corp. 羽伶迷你控股 v3.4</title>
+  <title>Yumini-Corp. 羽伶迷你控股 v3.5</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
@@ -151,7 +151,7 @@
         <div class="flex items-center gap-1.5">
 
           <h1 class="font-bold text-base sm:text-lg text-rose-800 tracking-wide">羽伶迷你控股</h1>
-          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v3.4</span>
+          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v3.5</span>
         </div>
         <p class="text-[11px] text-rose-400">Yumini-Corp. 一人財富自由控股</p>
       </div>
@@ -757,6 +757,22 @@
       document.getElementById('currentMonthLabel').textContent = new Date().toISOString().slice(0, 7);
     }
 
+
+    // Google Sheet 有時會把日期回傳成 ISO 時間字串，顯示前統一轉成台北日期
+    function normalizeDateValue(value, monthOnly = false) {
+      const raw = String(value ?? '').trim();
+      if (!raw) return '';
+      if (/^\d{4}-\d{2}(-\d{2})?$/.test(raw)) return monthOnly ? raw.slice(0, 7) : raw;
+      const date = new Date(raw);
+      if (Number.isNaN(date.getTime())) return raw;
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
+      const get = type => parts.find(part => part.type === type)?.value || '';
+      const normalized = `${get('year')}-${get('month')}-${get('day')}`;
+      return monthOnly ? normalized.slice(0, 7) : normalized;
+    }
+    const displayDate = value => normalizeDateValue(value);
+    const displayMonth = value => normalizeDateValue(value, true);
+
     function normalizeSymbol(raw) {
       let s = String(raw || '').trim().toUpperCase();
       if (/^\d{2,3}$/.test(s)) {
@@ -1237,7 +1253,7 @@
       const log = appState.incomeLogs.find(l => l.編號 === id);
       if (!log) return;
       document.getElementById('editIncId').value = id;
-      document.getElementById('edIncDate').value = log.日期;
+      document.getElementById('edIncDate').value = normalizeDateValue(log.日期);
       document.getElementById('edIncGross').value = log.入帳總薪資;
       document.getElementById('edIncEmp').value = log['員工比例%'];
       document.getElementById('edIncOp').value = log['營運比例%'];
@@ -1294,7 +1310,7 @@
       if (editId) {
         const item = appState.extraIncomes.find(x => x.編號 === editId);
         document.getElementById('extraIncomeModalTitle').textContent = '✏️ 編輯公司額外收入';
-        document.getElementById('exDate').value = item.日期;
+        document.getElementById('exDate').value = normalizeDateValue(item.日期);
         document.getElementById('exType').value = item.來源類型;
         document.getElementById('exTitle').value = item.項目說明;
         document.getElementById('exAmount').value = item.金額;
@@ -1388,7 +1404,7 @@
         const tx = appState.assetTx.find(t => t.編號 === editTxId);
         document.getElementById('assetModalTitle').textContent = '✏️ 編輯單筆交易明細';
         document.getElementById('asCategory').value = tx.類別 || '股票/ETF';
-        document.getElementById('asDate').value = tx.日期;
+        document.getElementById('asDate').value = normalizeDateValue(tx.日期);
         document.getElementById('asSymbol').value = normalizeSymbol(tx.代號);
         document.getElementById('asName').value = tx.名稱;
         document.getElementById('asShares').value = tx.股數;
@@ -1462,7 +1478,7 @@
       if (editId) {
         const cf = appState.cashFlows.find(c => c.編號 === editId);
         document.getElementById('cfModalTitle').textContent = '✏️ 編輯現金流／無息分期';
-        document.getElementById('cfDate').value = cf.日期;
+        document.getElementById('cfDate').value = normalizeDateValue(cf.日期);
         document.getElementById('cfType').value = cf.類型;
         document.getElementById('cfTitle').value = cf.項目說明;
         document.getElementById('cfAmount').value = cf.總金額;
@@ -1651,7 +1667,7 @@
                 <span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">${ex.來源類型}</span>
                 <span class="font-bold text-rose-900">${ex.項目說明}</span>
               </div>
-              <div class="text-[11px] text-gray-500 mt-0.5">${ex.日期} ・ 注入「${ex.歸屬水庫}」</div>
+              <div class="text-[11px] text-gray-500 mt-0.5">${displayDate(ex.日期)} ・ 注入「${ex.歸屬水庫}」</div>
             </div>
             <div class="flex items-center gap-2">
               <span class="font-extrabold text-emerald-700">+$${Number(ex.金額).toLocaleString()}</span>
@@ -1667,8 +1683,8 @@
         ? appState.incomeLogs.map(l => `
           <div class="bg-white/90 p-3 rounded-xl border border-pink-100 flex justify-between items-center">
             <div>
-              <div class="font-bold text-rose-900">${l.月份} 入帳 $${Number(l.入帳總薪資).toLocaleString()}</div>
-              <div class="text-[11px] text-gray-400">${l.日期} ・ ${l.備註 || ''}</div>
+              <div class="font-bold text-rose-900">${displayMonth(l.月份 || l.日期)} 入帳 $${Number(l.入帳總薪資).toLocaleString()}</div>
+              <div class="text-[11px] text-gray-400">${displayDate(l.日期)} ・ ${l.備註 || ''}</div>
             </div>
             <div class="flex items-center gap-2.5">
               <div class="text-right">
@@ -1727,8 +1743,8 @@
           const isInst = c.類型 === '員工無息分期';
           const paidAmt = c.已實扣累計金額 !== undefined ? Number(c.已實扣累計金額) : 0;
           const subInfo = isInst
-            ? `${c.日期} ・ ${c.狀態} (${c.已扣期數}/${c.分期總月數}期，已扣 $${paidAmt.toLocaleString()})`
-            : `${c.日期} ・ ${c.狀態}`;
+            ? `${displayDate(c.日期)} ・ ${c.狀態} (${c.已扣期數}/${c.分期總月數}期，已扣 $${paidAmt.toLocaleString()})`
+            : `${displayDate(c.日期)} ・ ${c.狀態}`;
           return `
             <div class="bg-white p-3 rounded-xl border border-pink-100 flex justify-between items-center">
               <div>
@@ -1811,7 +1827,7 @@
                 ${recent5.map(r => `
                   <div class="bg-white px-2.5 py-2 rounded-lg border border-pink-100 flex justify-between items-center">
                     <div>
-                      <span class="font-bold text-rose-800">${r.日期}</span>
+                      <span class="font-bold text-rose-800">${displayDate(r.日期)}</span>
                       <span class="text-gray-600 ml-1.5">+${Number(r.股數).toLocaleString()} ${unitLabel}</span>
                       <span class="text-gray-400 text-[11px] ml-1">($${Number(r.成交金額).toLocaleString()} + 費$${Number(r.手續費 || 0)})</span>
                     </div>
