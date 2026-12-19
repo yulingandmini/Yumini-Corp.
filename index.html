@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Yumini-Corp. 羽伶迷你控股 v3.2</title>
+  <title>Yumini-Corp. 羽伶迷你控股 v3.3</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
@@ -124,6 +124,14 @@
       .allocation-input input { font-size: 13px; padding-right: 19px; }
     }
 
+    .fixed-detail-btn { display:block; text-align:left; width:100%; }
+    .fixed-detail-btn small { color: var(--accent); font-weight:600; }
+    .fixed-expense-row { display:grid; grid-template-columns: 24px minmax(0,1fr) 96px 76px 30px; gap:6px; align-items:center; }
+    .fixed-expense-row input[type="text"], .fixed-expense-row input[type="number"], .fixed-expense-row select {
+      width:100%; padding:8px; border:1px solid var(--line); border-radius:9px; font-size:13px; background:#fff;
+    }
+    .fixed-expense-row input[type="number"] { text-align:right; font-weight:600; }
+    @media (max-width:420px){ .fixed-expense-row{grid-template-columns:22px minmax(0,1fr) 84px 68px 28px; gap:4px;} }
     nav .grid { background: #d7e5f0 !important; border-color: transparent !important; }
     nav button { color: var(--ink-soft); }
     h1, h2, h3 { letter-spacing: .01em; }
@@ -143,7 +151,7 @@
         <div class="flex items-center gap-1.5">
 
           <h1 class="font-bold text-base sm:text-lg text-rose-800 tracking-wide">羽伶迷你控股</h1>
-          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v3.2</span>
+          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v3.3</span>
         </div>
         <p class="text-[11px] text-rose-400">Yumini-Corp. 一人財富自由控股</p>
       </div>
@@ -224,7 +232,7 @@
               <div class="allocation-input"><input type="number" id="amtEmp" value="20000" min="0" step="1" oninput="onAllocationInput('main','Emp','amt')" /><span>$</span></div>
             </div>
             <div class="allocation-row">
-              <div class="allocation-name">固定營運</div>
+              <button type="button" class="allocation-name fixed-detail-btn" onclick="openFixedExpenses('main')">固定營運<small id="fixedOpSummaryMain">點我看明細 ›</small></button>
               <div class="allocation-input"><input type="number" id="pctOp" value="35" min="0" step="0.01" oninput="onAllocationInput('main','Op','pct')" /><span>%</span></div>
               <div class="allocation-input"><input type="number" id="amtOp" value="35000" min="0" step="1" oninput="onAllocationInput('main','Op','amt')" /><span>$</span></div>
             </div>
@@ -505,7 +513,7 @@
           <div class="allocation-input"><input type="number" id="edAmtEmp" min="0" step="1" oninput="onAllocationInput('edit','Emp','amt')" /><span>$</span></div>
         </div>
         <div class="allocation-row">
-          <div class="allocation-name">固定營運</div>
+          <button type="button" class="allocation-name fixed-detail-btn" onclick="openFixedExpenses('edit')">固定營運<small id="fixedOpSummaryEdit">點我看明細 ›</small></button>
           <div class="allocation-input"><input type="number" id="edIncOp" min="0" step="0.01" oninput="onAllocationInput('edit','Op','pct')" /><span>%</span></div>
           <div class="allocation-input"><input type="number" id="edAmtOp" min="0" step="1" oninput="onAllocationInput('edit','Op','amt')" /><span>$</span></div>
         </div>
@@ -534,6 +542,31 @@
       <div class="flex gap-2 pt-2">
         <button onclick="toggleModal('editIncomeModal')" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">取消</button>
         <button onclick="saveEditedIncome()" class="flex-1 py-2.5 rounded-xl btn-love text-xs font-bold">儲存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 固定營運明細 Modal -->
+  <div id="fixedExpensesModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl border border-pink-100 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="font-bold text-rose-900 text-base">固定營運明細</h3>
+          <p class="text-[11px] text-rose-400 mt-0.5">勾選本月要計入的項目，總額會自動加總並套用到固定營運水庫。電信費這種兩個月繳一次的，繳費月份再勾起來就好。</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-[24px_1fr_96px_76px_30px] gap-1.5 text-[10px] text-gray-400 px-0.5">
+        <span>本月</span><span>項目</span><span class="text-right">金額</span><span>週期</span><span></span>
+      </div>
+      <div id="fixedExpensesList" class="space-y-2"></div>
+      <button type="button" onclick="addFixedExpense()" class="w-full py-2 rounded-xl border border-dashed border-pink-200 text-rose-600 text-xs font-bold">＋ 新增固定支出</button>
+      <div class="bg-rose-50 rounded-xl p-3 space-y-1 text-xs">
+        <div class="flex justify-between"><span class="text-rose-600">本月固定營運總額</span><span class="font-extrabold text-rose-900 text-sm" id="fixedExpensesTotal">$0</span></div>
+        <div class="flex justify-between text-gray-500"><span>依週期平均每月約</span><span id="fixedExpensesMonthlyAvg">$0</span></div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="toggleModal('fixedExpensesModal')" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">取消</button>
+        <button type="button" onclick="applyFixedExpenses()" class="flex-1 py-2.5 rounded-xl btn-love text-xs font-bold">套用到固定營運</button>
       </div>
     </div>
   </div>
@@ -948,6 +981,91 @@
         return null;
       }
       return allocation;
+    }
+
+
+    // ==================== 固定營運明細 ====================
+    const FIXED_EXPENSES_KEY = 'yumini_fixed_expenses_v1';
+    const DEFAULT_FIXED_EXPENSES = [
+      { id: 'rent', name: '房租', amount: 11500, cycle: 1, enabled: true },
+      { id: 'parents', name: '給爸媽', amount: 10000, cycle: 1, enabled: true },
+      { id: 'mortgage', name: '房貸', amount: 5000, cycle: 1, enabled: true },
+      { id: 'insurance', name: '保險', amount: 4000, cycle: 1, enabled: true },
+      { id: 'telecom', name: '電信費', amount: 0, cycle: 2, enabled: false }
+    ];
+    let fixedExpenses = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(FIXED_EXPENSES_KEY));
+        return Array.isArray(saved) && saved.length ? saved : structuredClone(DEFAULT_FIXED_EXPENSES);
+      } catch (e) { return structuredClone(DEFAULT_FIXED_EXPENSES); }
+    })();
+    let fixedExpensesScope = 'main';
+
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fixedExpensesTotal = () => fixedExpenses.filter(x => x.enabled).reduce((sum, x) => sum + Math.max(0, Number(x.amount) || 0), 0);
+    const fixedExpensesMonthlyAvg = () => fixedExpenses.filter(x => x.enabled).reduce((sum, x) => sum + Math.max(0, Number(x.amount) || 0) / Math.max(1, Number(x.cycle) || 1), 0);
+
+    function saveFixedExpenses() {
+      localStorage.setItem(FIXED_EXPENSES_KEY, JSON.stringify(fixedExpenses));
+      updateFixedExpenseSummaries();
+    }
+    function updateFixedExpenseSummaries() {
+      const label = `明細合計 $${fixedExpensesTotal().toLocaleString()} ›`;
+      ['fixedOpSummaryMain', 'fixedOpSummaryEdit'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = label;
+      });
+      const totalEl = document.getElementById('fixedExpensesTotal');
+      const avgEl = document.getElementById('fixedExpensesMonthlyAvg');
+      if (totalEl) totalEl.textContent = `$${fixedExpensesTotal().toLocaleString()}`;
+      if (avgEl) avgEl.textContent = `$${Math.round(fixedExpensesMonthlyAvg()).toLocaleString()}`;
+    }
+    function renderFixedExpenses() {
+      const list = document.getElementById('fixedExpensesList');
+      list.innerHTML = fixedExpenses.map(item => `
+        <div class="fixed-expense-row">
+          <input type="checkbox" ${item.enabled ? 'checked' : ''} onchange="updateFixedExpense('${item.id}','enabled',this.checked)" aria-label="本月計入" />
+          <input type="text" value="${escapeHtml(item.name)}" onchange="updateFixedExpense('${item.id}','name',this.value)" placeholder="項目名稱" />
+          <input type="number" min="0" step="1" value="${Number(item.amount) || 0}" onchange="updateFixedExpense('${item.id}','amount',this.value)" />
+          <select onchange="updateFixedExpense('${item.id}','cycle',this.value)">
+            <option value="1" ${Number(item.cycle) === 1 ? 'selected' : ''}>每月</option>
+            <option value="2" ${Number(item.cycle) === 2 ? 'selected' : ''}>每2月</option>
+            <option value="12" ${Number(item.cycle) === 12 ? 'selected' : ''}>每年</option>
+          </select>
+          <button type="button" onclick="deleteFixedExpense('${item.id}')" class="text-gray-400 text-sm" aria-label="刪除">✕</button>
+        </div>`).join('') || '<p class="text-xs text-gray-400 text-center py-3">還沒有固定支出，按下面新增一筆吧。</p>';
+      updateFixedExpenseSummaries();
+    }
+    function openFixedExpenses(scope) {
+      fixedExpensesScope = scope;
+      renderFixedExpenses();
+      toggleModal('fixedExpensesModal');
+    }
+    function updateFixedExpense(id, field, value) {
+      const item = fixedExpenses.find(x => x.id === id);
+      if (!item) return;
+      if (field === 'amount' || field === 'cycle') item[field] = Math.max(0, Number(value) || 0);
+      else if (field === 'enabled') item.enabled = !!value;
+      else item[field] = String(value).trim();
+      saveFixedExpenses();
+    }
+    function addFixedExpense() {
+      fixedExpenses.push({ id: 'fx-' + Date.now(), name: '', amount: 0, cycle: 1, enabled: true });
+      saveFixedExpenses();
+      renderFixedExpenses();
+    }
+    function deleteFixedExpense(id) {
+      fixedExpenses = fixedExpenses.filter(x => x.id !== id);
+      saveFixedExpenses();
+      renderFixedExpenses();
+    }
+    function applyFixedExpenses() {
+      if (fixedExpenses.some(x => x.enabled && !String(x.name).trim())) return alert('有勾選的項目還沒填名稱喔。');
+      saveFixedExpenses();
+      const fields = ALLOCATION_FIELDS[fixedExpensesScope];
+      document.getElementById(fields.amt.Op).value = fixedExpensesTotal();
+      onAllocationInput(fixedExpensesScope, 'Op', 'amt');
+      toggleModal('fixedExpensesModal');
     }
 
     function recalcIncomePreview() {
@@ -1626,6 +1744,7 @@
     }
 
     initUI();
+    updateFixedExpenseSummaries();
     renderAll();
   </script>
 </body>
