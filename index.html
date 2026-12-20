@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Yumini-Corp. 羽伶迷你控股 v4.0</title>
+  <title>Yumini-Corp. 羽伶迷你控股 v4.1</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
@@ -151,7 +151,7 @@
         <div class="flex items-center gap-1.5">
 
           <h1 class="font-bold text-base sm:text-lg text-rose-800 tracking-wide">羽伶迷你控股</h1>
-          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v4.0</span>
+          <span class="text-[10px] bg-pink-100 text-pink-600 px-1.5 py-0.5 rounded-full font-bold">v4.1</span>
         </div>
         <p class="text-[11px] text-rose-400">Yumini-Corp. 一人財富自由控股</p>
       </div>
@@ -321,16 +321,16 @@
     <!-- ==================== 2. 資產負債表 ==================== -->
     <div id="view-balance" class="space-y-4 hidden">
       <div class="grid grid-cols-2 gap-3">
-        <div class="glass-card rounded-2xl p-4">
+        <button type="button" onclick="openReservoirLedger('investment')" class="glass-card rounded-2xl p-4 text-left w-full">
           <div class="text-xs text-rose-400">💰 投資水庫「剩餘現金餘額」</div>
           <div class="text-xl font-bold text-rose-900 mt-1" id="bsInvestCashBalance">$0</div>
-          <div class="text-[11px] text-gray-400 mt-1">投資池撥入＋股息 − 買股總成本</div>
-        </div>
-        <div class="glass-card rounded-2xl p-4">
+          <div class="text-[11px] text-gray-400 mt-1">投資池撥入＋股息 − 買股總成本・點我看明細 ›</div>
+        </button>
+        <button type="button" onclick="openReservoirLedger('reserve')" class="glass-card rounded-2xl p-4 text-left w-full">
           <div class="text-xs text-rose-400">🏦 公司保留盈餘「可用水庫」</div>
           <div class="text-xl font-bold text-emerald-700 mt-1" id="bsReserveCashBalance">$0</div>
-          <div class="text-[11px] text-gray-400 mt-1">保留盈餘累積 − 已墊付未還分期</div>
-        </div>
+          <div class="text-[11px] text-gray-400 mt-1">保留盈餘累積 − 已墊付未還分期・點我看明細 ›</div>
+        </button>
       </div>
 
       <!-- 股票／ETF 庫存（合併同代號＋點擊展開最近5筆） -->
@@ -556,6 +556,21 @@
         <button onclick="toggleModal('editIncomeModal')" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">取消</button>
         <button onclick="saveEditedIncome()" class="flex-1 py-2.5 rounded-xl btn-love text-xs font-bold">儲存修改</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 水庫流水明細 Modal -->
+  <div id="reservoirLedgerModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl border border-pink-100 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="font-bold text-rose-900 text-base" id="reservoirLedgerTitle">水庫明細</h3>
+          <p class="text-[11px] text-rose-400 mt-0.5" id="reservoirLedgerSubtitle"></p>
+        </div>
+        <div class="text-right"><div class="text-[10px] text-gray-400">目前餘額</div><div class="font-extrabold text-rose-900" id="reservoirLedgerBalance">$0</div></div>
+      </div>
+      <div id="reservoirLedgerList" class="space-y-2"></div>
+      <button type="button" onclick="toggleModal('reservoirLedgerModal')" class="w-full py-2.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">關閉</button>
     </div>
   </div>
 
@@ -1183,6 +1198,58 @@
       document.getElementById(ALLOCATION_FIELDS[investmentDetailsScope].amt.Inv).value = investmentDetailsTotal();
       onAllocationInput(investmentDetailsScope, 'Inv', 'amt');
       toggleModal('investmentDetailsModal');
+    }
+
+
+    // ==================== 水庫流水明細 ====================
+    function buildReservoirLedger(type) {
+      const entries = [];
+      (appState.incomeLogs || []).forEach(log => {
+        const gross = Number(log.入帳總薪資) || 0;
+        if (type === 'investment') {
+          const amount = Math.round(gross * (Number(log['投資比例%']) || 0) / 100);
+          if (amount) entries.push({ date: normalizeDateValue(log.日期), title: `${displayMonth(log.月份 || log.日期)} 薪資撥入投資水庫`, amount });
+        } else {
+          const amount = Math.round(gross * (Number(log['保留盈餘%']) || 0) / 100);
+          if (amount) entries.push({ date: normalizeDateValue(log.日期), title: `${displayMonth(log.月份 || log.日期)} 薪資撥入保留盈餘`, amount });
+          const deduct = Number(log.本期分期內扣) || 0;
+          if (deduct) entries.push({ date: normalizeDateValue(log.日期), title: '員工無息分期還款回補', amount: deduct });
+        }
+      });
+      (appState.extraIncomes || []).forEach(ex => {
+        const isInvestment = ex.歸屬水庫 === '投資雪球水庫';
+        if ((type === 'investment') === isInvestment) {
+          entries.push({ date: normalizeDateValue(ex.日期), title: `${ex.來源類型}：${ex.項目說明}`, amount: Number(ex.金額) || 0 });
+        }
+      });
+      if (type === 'investment') {
+        (appState.assetTx || []).forEach(tx => {
+          const cost = Number(tx.總成本) || ((Number(tx.成交金額) || 0) + (Number(tx.手續費) || 0));
+          entries.push({ date: normalizeDateValue(tx.日期), title: `買入 ${tx.名稱 || tx.代號 || '資產'}`, amount: -cost });
+        });
+      } else {
+        (appState.cashFlows || []).forEach(cf => {
+          entries.push({ date: normalizeDateValue(cf.日期), title: `${cf.類型}：${cf.項目說明}`, amount: -(Number(cf.總金額) || 0) });
+        });
+      }
+      entries.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      let balance = 0;
+      entries.forEach(entry => { balance += entry.amount; entry.balance = balance; });
+      return { entries: entries.reverse(), balance };
+    }
+    function openReservoirLedger(type) {
+      const { entries, balance } = buildReservoirLedger(type);
+      document.getElementById('reservoirLedgerTitle').textContent = type === 'investment' ? '投資水庫明細' : '保留盈餘明細';
+      document.getElementById('reservoirLedgerSubtitle').textContent = type === 'investment'
+        ? '薪資撥入與股息是加項，買股票／基金是減項。'
+        : '薪資撥入與分期還款是加項，墊付與直出是減項。';
+      document.getElementById('reservoirLedgerBalance').textContent = `$${balance.toLocaleString()}`;
+      document.getElementById('reservoirLedgerList').innerHTML = entries.length ? entries.map(entry => `
+        <div class="flex justify-between items-center bg-white border border-pink-100 rounded-xl px-3 py-2.5 text-xs">
+          <div><div class="font-bold text-rose-900">${escapeHtml(entry.title)}</div><div class="text-gray-400 mt-0.5">${displayDate(entry.date)}・餘額 $${entry.balance.toLocaleString()}</div></div>
+          <div class="font-extrabold ${entry.amount >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${entry.amount >= 0 ? '+' : '−'}$${Math.abs(entry.amount).toLocaleString()}</div>
+        </div>`).join('') : '<p class="text-xs text-gray-400 text-center py-4">還沒有流水紀錄。</p>';
+      toggleModal('reservoirLedgerModal');
     }
 
     function recalcIncomePreview() {
